@@ -1,6 +1,15 @@
 # Portfolio content research
 
-Verified on 8 November 2026 from the user's public GitHub repositories. No private repositories were inspected. Descriptions below summarize repository documentation; no claims about adoption, users, benchmarks, or sole authorship were inferred.
+The original public repository review took place on 8 November 2026. The release, deployment, and screenshot checks below were refreshed on 21 November 2026.
+
+## Public-claim review — 21 November 2026
+
+- **Profile and contact.** The public profile reports the full name, handle, 2025 Information Technology graduation, local-first work, QA focus, and learning interests. It also lists the same LinkedIn and Discord destinations as the portfolio. Education and personal preferences are self-reported. The development approach and design and AI tools come from the user's confirmation recorded in `PRODUCT.md`. [GitHub profile README](https://github.com/Maxima01/Maxima01)
+- **Little by Little.** The landing page and `/app` both returned HTTP 200 and rendered in Chrome. The writing desk opened to its public first-run screen. The public README documents local saves, version recovery, automatic desktop backups, optional account-based cloud saves, and desktop and web exports to PDF, EPUB, and Word. The Windows packaging guide describes how to build an installer. The public GitHub Releases list was empty and the documented download manifest returned HTTP 404. The portfolio describes desktop functionality without promising an installer download. The four screenshot blob hashes match the upstream files. [Project site](https://little-by-little-delta.vercel.app/) · [Writing desk](https://little-by-little-delta.vercel.app/app) · [Source](https://github.com/Maxima01/Little-By-Little) · [Desktop release guide](https://github.com/Maxima01/Little-By-Little/blob/main/DESKTOP_RELEASE.md)
+- **SheetShift.** The public README documents a shared Rust conversion engine, native desktop and CLI operation, local batch conversion, editable previews, and SQLite history. The PDF path uses the text layer and table geometry. The repository description credits glavin. The public release list was empty and the repository homepage field was blank. The existing capture demonstrates the frontend preview and the portfolio identifies where conversion runs. [Repository and attribution](https://github.com/Maxima01/Sheetshift) · [Scope and roadmap](https://github.com/Maxima01/Sheetshift/blob/main/docs/GAPS.md)
+- **Coach JM Prime.** The live homepage returned HTTP 200 and rendered the coach's story, FAQs, and direct TikTok links. The supplied README and static build document the dated comparison, gallery fallbacks, Cloudflare Workers hosting, and a restored version of a supplied portrait. GitHub repository metadata confirms the source is private. The portfolio captions the 8 November site capture and describes the website work. [Published site](https://coachjmprimefitness.md01.workers.dev/)
+- **Signal Desk.** The public URL returned HTTP 200 and rendered a password sign-in page. The supplied project README and deployment record document the approved-account policy, verified email, authenticator step, selected cryptocurrency quotes, and daily ECB reference rates. The same record marks the full hosted sign-in and watchlist journey as pending. The five captures are local demo views with synthetic data. [Public sign-in](https://signal-desk-nopklsq.netlify.app/)
+- **Osmanthus.** The case study cites the public source snapshot dated 13 November 2026. Its build notes record 11 core regression tests and one desktop rendering test passing. They document replay with stable process identities, evidence-linked persistence review, read-only file inspection, and SQLite history. Live Windows collection and authenticated service transport are roadmap items. The public release list was empty. [Repository](https://github.com/Maxima01/osmanthus) · [Build notes for the cited snapshot](https://github.com/Maxima01/osmanthus/blob/405a8160fcbe085d37c404130484c595ca565bcf/docs/BUILD_STATUS.md)
 
 ## Michael Don Alaiza / Maxima01
 
@@ -24,7 +33,7 @@ The tool logos were downloaded on 9 November 2026 from Simple Icons v14 and Devi
 
 ### Profile update on 9 November 2026
 
-The public Maxima01 profile and `Maxima01/Maxima01` README were rechecked through the GitHub connector. They support the Information Technology graduate, class of 2025, biography used in the profile panel. No additional private biography was inferred.
+The public Maxima01 profile and `Maxima01/Maxima01` README report an Information Technology graduation in 2025. The portfolio's About introduction uses that self-reported detail.
 
 The public profile photograph is hosted locally as `assets/images/michael-alaiza.jpg`, from <https://avatars.githubusercontent.com/u/101929703?v=4&s=320>. The toolkit's brand marks come from Simple Icons v14 and Devicon; source attribution and included licenses are documented in `assets/icons/ATTRIBUTION.md`.
 
@@ -38,7 +47,7 @@ This is a synthesis, not a verbatim personal quote. The local-first and QA focus
 
 Repository: <https://github.com/Maxima01/Little-By-Little>
 Public deployed URL recorded in repository metadata: <https://little-by-little-delta.vercel.app>
-The deployment URL was obtained from the repository's homepage field; the running site was not tested in this research task.
+The deployment URL is the repository's homepage field. The public landing page and `/app` were rendered during the 21 November review.
 
 **Suggested description:** An offline-first writing workspace that keeps manuscripts, characters, world-building notes, and research together.
 
@@ -53,7 +62,7 @@ The deployment URL was obtained from the repository's homepage field; the runnin
 - Local autosave, portable workspace backups, automatic desktop backups.
 - Optional account-based cloud saves; whole-workspace conflict resolution is explicit rather than automatic manuscript merging.
 
-**Status evidence:** Public active repository, package version 0.1.1, pushed 7 November 2026. No published GitHub releases at time of inspection. A working preview / in-development label is supported; "finished" or "production ready" is not established. Keep cloud sync optional and do not claim end-to-end encryption.
+**Status evidence:** Public source with a working web entry and an empty GitHub Releases list as checked on 21 November 2026. The README documents the desktop build and optional cloud sync. The portfolio uses an in-development label.
 
 Sources:
 
@@ -153,7 +162,7 @@ For truthful full-concept previews, `EXPO_PUBLIC_DEMO=true` was set in the tempo
 
 Public repository: https://github.com/Maxima01/osmanthus
 Public README: https://github.com/Maxima01/osmanthus/blob/main/README.md
-Build status: https://github.com/Maxima01/osmanthus/blob/main/docs/BUILD_STATUS.md
+Build status for the screenshot snapshot: https://github.com/Maxima01/osmanthus/blob/405a8160fcbe085d37c404130484c595ca565bcf/docs/BUILD_STATUS.md
 Local checkout: `../Project_ Osmanthus`, clean at commit `405a816` (preliminary build). The public README was verified through the GitHub connector during this update.
 
 The README and build status establish recording replay, stable process identities, evidence-linked persistence review, bounded static SHA-256/PE/URL inspection, SQLite history, a Slint desktop, a shared backend and CLI, and 12 recorded passing tests. These are a preliminary foundation, not live host monitoring. ETW collection, hardened service transport, quarantine, isolated execution, and distribution remain later work. The toolkit additions reflect this actual implementation. The portfolio does not imply production security expertise or malware verdicts.

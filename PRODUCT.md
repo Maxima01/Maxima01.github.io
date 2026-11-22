@@ -8,11 +8,11 @@ web
 
 ## Stack
 
-Static HTML, CSS, and JavaScript. Implementation choice: no framework or package-install step; Three.js is locally vendored for the header mark, to suit the requested GitHub Pages hosting.
+Static HTML, CSS, and JavaScript with locally vendored Three.js for the intro atmosphere and header mark. The static build requires no package-install step and supports GitHub Pages.
 
 ## Product Purpose
 
-Show completed and ongoing software projects, their real interfaces, technology stacks, key highlights, source repositories, and public deployments. Explain Michael's development approach.
+Show live client work and software projects in development through real interface captures, project highlights, technology stacks, and applicable public links. Explain Michael's development approach.
 
 ## Users
 
@@ -20,7 +20,7 @@ Clients and hiring managers evaluating Michael's work, capabilities, and develop
 
 ## Evidence on Hand
 
-Authenticated GitHub profile identifies Michael Don Alaiza as Maxima01. His public profile describes local-first software, web and cross-platform development, quality assurance, AI native development, and a preference for light mode. It names SheetShift and Little by Little as featured projects. The public profile README confirms an Information Technology graduation in 2025; this was rechecked through the GitHub connector on 9 November 2026. The portfolio uses his public GitHub profile photo, hosted locally at `assets/images/michael-alaiza.jpg`.
+The public profile identifies Michael Don Alaiza as Maxima01. On 21 November 2026 it reported an Information Technology graduation in 2025, described his local-first work and QA focus, and listed SheetShift, Little by Little, and Osmanthus as featured projects. The portfolio uses his public profile photo at `assets/images/michael-alaiza.jpg`. `PROJECT_RESEARCH.md` records the deployment checks and project sources.
 
 Public source: https://github.com/Maxima01/Maxima01
 

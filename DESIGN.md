@@ -9,8 +9,6 @@ colors:
   muted: "#68575a"
   accent: "#7d0c14"
   on-accent: "#eeeeec"
-  header-deep: "#4c0810"
-  header-red: "#a52330"
   header-muted: "#f0ced1"
   particle-red: "#ff727e"
   particle-blue: "#70baff"
@@ -23,20 +21,43 @@ colors:
   room-lever-lit: "#eeeeec"
   room-beam: "#e0cfaa"
 typography:
-  family: "Epilogue, Arial, sans-serif"
-  display: "clamp(3.5rem, 6.5vw, 6rem)"
-  heading: "clamp(2rem, 3.1vw, 3rem)"
-  lead: "clamp(1.25rem, 1.6vw, 1.5rem)"
-  body: "1rem"
-  small: "0.875rem"
+  display:
+    fontFamily: "Epilogue, Arial, sans-serif"
+    fontSize: "clamp(3.5rem, 6.5vw, 6rem)"
+  heading:
+    fontSize: "clamp(2rem, 3.1vw, 3rem)"
+    fontWeight: 700
+    lineHeight: 1.08
+  lead:
+    fontSize: "clamp(1.25rem, 1.6vw, 1.5rem)"
+  body:
+    fontFamily: "Epilogue, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  small:
+    fontSize: "0.875rem"
 rounded:
   square: "0px"
 spacing:
   gutter: "clamp(24px, 3.3vw, 56px)"
   wrapper-max: "1500px"
-motion:
-  ease: "cubic-bezier(.16, 1, .3, 1)"
-  quick: "180ms"
+components:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.square}"
+    padding: "17px 22px"
+  button-light:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.square}"
+    padding: "17px 22px"
+  filter-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.square}"
+    padding: "12px 14px"
 ---
 
 # Design System: Michael Don Alaiza — Portfolio
@@ -47,11 +68,11 @@ The direction is **split-stage**, seed **688487477**. It retains Epilogue, oxblo
 
 The context panel follows the section being read: About, the everyday-software statement, Work, Approach, or Contact. Within Work, its image, title, status, caption, and full-image destination follow the current project. Its project links jump to the matching article. Product facts remain in `PRODUCT.md` and `PROJECT_RESEARCH.md`.
 
-This document describes the implementation in `index.html`, `styles.css`, and `script.js`; verification scope is recorded in `README.md`. The pre-existing stale `.impeccable/design.json` sidecar has not been refreshed and may contradict this document; the current source and this document describe the revised system. The incumbent token frontmatter is preserved for this extension.
+This document describes the implementation in `index.html`, `styles.css`, and `script.js`. The `.impeccable/design.json` sidecar records responsive breakpoints, motion, and component examples. `PROJECT_RESEARCH.md` records the evidence for public claims.
 
 ## Colors
 
-All page colors use the CSS roles above. Paper is the main reading ground; gray ground distinguishes the software statement, tools disclosure, SheetShift, and Signal Desk. Surface is the deeper neutral used for image backgrounds and filter hover. Charcoal ink carries substantive prose. Muted ink is reserved for secondary status, captions, technology lists, and credits. Oxblood carries headings, links, selected controls, the desktop panel, and contact. Reversed content uses on-accent paper. The panel's Contact view switches to gray ground with oxblood text beside the reversed contact section.
+Paper is the main reading ground. Gray ground distinguishes the software statement, the tools disclosure, SheetShift, Signal Desk, and the desktop context panel. Surface is the deeper neutral used for image backgrounds and filter hover. Charcoal ink carries prose and muted ink carries status, captions, technology lists, and credits. Oxblood carries headings, links, selected controls, the header, and the contact footer. The header and footer use paper as their foreground. The panel keeps its gray ground across sections and uses oxblood text for the Contact view.
 
 The page declares a light color scheme. Project screenshots retain their own interface colors rather than being recolored to match the portfolio.
 
@@ -59,13 +80,15 @@ The entry room uses scoped `room-*` tokens for its near-black ground, switch sur
 
 ## Typography
 
-Epilogue is self-hosted through regular, bold, and black TTF files mapped to their static weights 400, 700, and 900. The faces use `font-display: swap`; black is preloaded for the main display heading, and bold for the intro name. The font license remains in `assets/fonts/OFL.txt`.
+Epilogue is self-hosted through regular, bold, and black TTF files mapped to their static weights 400, 700, and 900. All three faces are preloaded and use `font-display: swap`. The font license remains in `assets/fonts/OFL.txt`.
 
-Five scale tokens cover small text, body, lead, headings, and display. Body text uses 1.65 leading. Headings use tight tracking and balanced wrapping; the About and software headings use authored line spans. Display headings use weight 900. Desktop, tablet, and phone rules adjust display sizes to their available reading width. Statuses are not conveyed by color alone.
+Five scale tokens cover small text, body, lead, headings, and display. Body text uses 1.65 leading. Headings use tight tracking and balanced wrapping. The About and software headings use authored line spans at weight 900. Approach and Contact use weight 700. Desktop, tablet, and phone rules adjust display sizes to the available reading width. Project status is visible text.
 
 ## Layout
 
-The full-width static header uses a deep-red-to-oxblood-to-red gradient explicitly requested by the user, with light navigation and a tinted secondary role. A tilted Three.js figure-eight sits beside the wordmark, followed by About, Work, Approach, and contact anchors. Its active section receives `aria-current="location"` from the same reading-position logic as the context panel; the everyday-software statement maps to About. The current link gets a 2px underline that reveals from the left; hover and keyboard focus use the same cue. At 620px and below, the header stacks and its navigation wraps when narrow viewports or enlarged text need more room, keeping every destination visible. There is no mobile menu or sticky header.
+The full-width static header uses solid oxblood with light navigation and a tinted secondary role. A tilted Three.js figure-eight sits beside the wordmark, followed by About, Work, Approach, and Contact anchors. The active section receives `aria-current="location"` from the same reading-position logic as the context panel. The everyday-software statement maps to About. A 2px underline marks the current link and appears on hover or keyboard focus. At 620px and below, the header stacks and the navigation can wrap.
+
+At widths up to 760px, the intro uses normal-flow grid rows with room for the revealed text and the switch. Compact portrait viewports reduce the portrait and type sizes. Short landscape viewports place the identity and controls side by side. The intro can scroll when enlarged text needs additional height.
 
 At a viewport of at least **1100px wide and 760px tall**, JavaScript enables the two-column composition through `.panel-open` unless the visitor has hidden the panel. This enhancement does not depend on `IntersectionObserver`. The left panel takes 42% and the right reading area 58%. The panel is sticky at the viewport top, uses `100vh` with a `100svh` override and a 620px minimum, and has a fixed toolbar/footer around an independently scrollable content area. Inline main screenshots are hidden only while this desktop panel is open.
 
@@ -79,11 +102,11 @@ The common wrapper caps at 1500px and uses the shared gutter; the main reading w
 
 ## Elevation & Depth
 
-Body surfaces stay flat, without shadows or gradients. The header is the user-requested exception: a tonal red gradient separates the navigation from the page. Tonal changes separate reading sections and the context panel. Fine rules divide the panel toolbar, footer, and toolkit groups. The image dialog uses a dimmed backdrop and a paper surface to establish modal depth.
+Flat fields of paper, gray, and oxblood distinguish the reading sections, context panel, header, and footer. The image dialog uses a dimmed backdrop and a paper surface to establish modal depth.
 
 ## Shapes
 
-Surfaces, photographs, screenshots, and controls have square corners. The development map uses circular numbered markers connected by thin lines, with branches for data, logic, and connections and a return path for new learning.
+Reading surfaces, screenshots, and controls have square corners. The intro portrait has a circular frame and the toolkit portrait is square. The development map uses circular numbered markers, connected branches for data, logic, and connections, and a return path for new learning.
 
 ## Components
 
@@ -93,35 +116,37 @@ Buttons are flat oxblood rectangles with paper text, a 56px minimum height, 17px
 
 Filters are hidden until handlers bind. Their counts are derived from project `data-status` values. Selecting a filter updates `aria-pressed`, shows and announces the selected category and result count, and updates the panel's project-link visibility before recalculating the current reading section and project. The public-links filter includes pages and sign-in destinations, not only finished live sites. Departing articles fade out before being hidden; `inert` removes them from keyboard and assistive-technology navigation as the exit starts. Newly available articles ease in with a slight rise. Selected filter colors transition with the reading-stage project index; press feedback stays subtle and consistent. Technology stacks are plain informational lists rather than filled tags.
 
+External links that open a new tab use a northeast arrow and an accessible new-tab announcement. Header and case-study links that move down the current page use a downward arrow.
+
 ### Context panel
 
-The five views contain the profile and toolkit (About), practical-software principles (everyday), the current project preview and index (Work), the connected development map (Approach), and conversation links (Contact). The current section is selected against a reading line 28% down the viewport; reaching the document bottom selects Contact so a short footer still receives its own panel. Changing views resets the panel's internal scroll position and updates its accessible labels. If keyboard focus is inside a view being replaced, it moves to Hide panel.
+The five views contain the portrait and toolkit (About), practical-software principles (everyday), the current project preview and index (Work), the connected development map (Approach), and conversation links (Contact). About keeps the biography in the reading column. The panel selects the current section against a reading line 28% down the viewport and selects Contact at the document bottom. Changing views resets the panel's internal scroll position and updates its accessible labels. If keyboard focus is inside a view being replaced, it moves to Hide panel.
 
-Hide panel expands the reading area; Show side panel restores it. The hidden preference is stored under `portfolio-panel-hidden` in `sessionStorage`, with storage failure treated as optional. Focus moves to the corresponding show/hide control, and a closed panel is inert. If a resize hides the currently focused panel control, focus moves to the main reading area; opening the panel from its reopen control moves focus to Hide panel. The layout code compensates for section movement during reflow; browser verification scope is recorded in `README.md`.
+Hide panel expands the reading area and Show side panel restores it. The preference is stored under `portfolio-panel-hidden` in `sessionStorage` when storage is available. Focus moves to the corresponding show or hide control, and a closed panel is inert. If a resize hides the focused panel control, focus moves to the main reading area. The layout code compensates for section movement during reflow.
 
-The Work view reads its image, alt text, image-link destination and accessible label, title, status, and caption from the existing article. It decodes the incoming image before replacing the visible one and ignores superseded requests. If decoding fails, it keeps the current image. Its current project link receives `aria-current="location"`. The 1180×820 Osmanthus screenshots keep their native ratio in the article, gallery, and context panel so the complete desktop interface, including its status strip, stays visible. During ratio-changing handoffs, the outgoing screenshot uses a contained fit so it remains complete while the new preview arrives.
+The Work view reads its image, alt text, image-link destination and accessible label, title, status, and caption from the existing article. It decodes incoming images before displaying them and ignores superseded requests. A failed preview displays a recovery link to the matching case study. The current project link receives `aria-current="location"`. The 1180×820 Osmanthus screenshots keep their native ratio. During a ratio-changing handoff, the outgoing screenshot uses a contained fit.
 
 ### Image dialog and accessibility
 
-Ordinary screenshot clicks open a native modal `dialog` with the project title, original image, and provenance caption. The clicked image appears immediately while the viewer confirms the full image, avoiding a blank opening frame; source dimensions reserve its aspect ratio to prevent a layout jump. A failed image decode replaces the broken image with a recovery message while gallery navigation remains available. While a new gallery image is preparing, the counter shows its loading state and the current image remains in place; assistive technology hears the pending state immediately, then the image or recovery message when ready. Previous and Next buttons, Left and Right Arrow keys, or a horizontal touch swipe cycle through available screenshots with a brief image crossfade. On touch screens, vertical scrolling and pinch zoom remain available. Close image, Escape, or a tap/click beginning and ending on the surrounding backdrop shares a short exit motion. Closing restores background scrolling and focus to the opening image link, a visible equivalent when responsive layout hides it, or the main content as a final fallback. The close toolbar stays visible while dialog content scrolls. Modified clicks, unsupported dialog browsers, and no-script use retain direct links to the local image files.
+Ordinary screenshot clicks open a native modal dialog with the project title, original image, and provenance caption. The linked preview appears while the full image decodes. Each project with multiple screenshots offers the full image sequence from its main preview, including when the case-study disclosure is closed. A failed decode shows a recovery message and leaves gallery navigation available. The counter and live announcement report loading. Previous and Next buttons, Left and Right Arrow keys, and horizontal touch swipes browse the sequence. Touch screens retain vertical scrolling and pinch zoom. Close image, Escape, and backdrop clicks share a short exit motion. Closing restores background scrolling and focuses the opening image link, its visible equivalent, or the main content. The close toolbar stays visible while dialog content scrolls. Modified clicks and visits without the dialog enhancement retain direct image links.
 
-The document retains semantic landmarks, one primary heading, a skip link, descriptive image alternatives, native links and disclosures, and visible 3px focus outlines offset by 5px on controls and keyboard-scroll regions. The programmatically focused main landmark does not draw a perimeter around the entire reading page. When the single profile or map moves into a hidden panel view during a responsive change, focus returns to the main reading area. Focus uses oxblood on light surfaces and paper on reversed surfaces; the panel follows its current text color. Links opening a new tab announce that behavior to screen readers and retain `noopener noreferrer`. Reading content remains available without JavaScript. Relative asset URLs remain suitable for repository subpaths.
+The document uses semantic landmarks, one reading-page heading at level one, a skip link, descriptive image alternatives, and native links and disclosures. Controls have visible 3px focus outlines. Screenshot links and the side-panel scroll region inset the outline to keep adjacent captions clear. The main landmark is programmatically focusable so keyboard visitors can enter the reading flow after the intro or skip link. When the profile or map moves into a hidden panel view during a responsive change, focus returns to the main reading area. Links that open a new tab retain `noopener noreferrer`. Reading content remains available without JavaScript. Relative asset URLs support repository subpaths.
 
 ### Motion
 
-The signature movement pairs scrolling text with changing context. Panel views enter with an 18px horizontal slide over 420ms; development-map steps rise 10px over 420ms with 45ms staggering. A new Work image rises 12px over 450ms, with 300ms title/caption fades. Hiding or showing the panel moves the reading area over 380ms; reopening adds a 400ms panel arrival. The panel's Contact color change takes 300ms. These scripted animations use the Web Animations API and superseded animations are canceled.
+The signature movement pairs scrolling text with changing context. Panel views rise 10px over 300ms, and development-map steps rise 10px over 420ms with 45ms staggering. A Work image rises 6px over 280ms with separate title and caption fades. Hiding or showing the panel moves the reading area over 380ms. Reopening adds a 400ms panel arrival. The Contact text color changes over 300ms. Scripted animations use the Web Animations API and cancel when superseded.
 
 After the intro closes, About's authored heading lines enter when they reach the viewport, over 800ms with a 90ms offset for the second line. The software statement repeats this line-entry treatment once; project copy and figures stay still as visitors scroll so the case studies remain easy to scan. The approach connector draws once, while panel views, project handoffs, and the image dialog retain motion that explains a state change. Native disclosures open and close through a 240ms grid-row transition and a 180ms opacity fade; project filtering eases new articles in over 220ms and fades departing articles over 160ms. The image dialog arrives over 300ms with a 12px rise and slight scale, then leaves over 210ms through the close button, Escape, or backdrop.
 
-Controls have transform-based feedback: button/filter presses, directional arrow movement, a stage image action lift, and slight gallery image scaling. Fine-pointer hover also provides simple color or underline state changes, while filters, project links, toolbar buttons, and intro links ease between color states. Where CSS view timelines are supported, the contact heading grows subtly from 0.96 to full scale as it enters view.
+Buttons and filters scale briefly on press. Link arrows move in the direction of their action on hover, and screenshot links strengthen their underline. Where CSS view timelines are supported, the Contact heading grows from 0.96 to full scale as it enters view.
 
 `prefers-reduced-motion` stops CSS keyframes, travel, scale, and smooth scrolling while retaining brief color and opacity feedback. Scripted movement checks the preference before starting; enabling reduced motion cancels active Web Animations. Scroll reveals disconnect while reduced motion is active and resume only for sections not yet revealed if it is turned off. Forced-colors mode uses system-color focus rings, control borders, and underlines to preserve selected and current states. The panel's content changes and native disclosures remain available without motion. No content depends on a reveal animation for visibility.
 
 ### Project facts and imagery
 
-Each project combines a real interface image, a short promise, a description, factual highlights, a technology list, and applicable repository/live links. Status is text, not a color-only badge. Little by Little, SheetShift, and Signal Desk are explicitly in development; Coach JM Prime is client work with a live site. SheetShift credits its collaborator. The Coach repository stays private. Signal Desk's images are labeled as local demo concept views with synthetic data, and its public link is labeled as sign-in. Internal links reveal a project hidden by filtering before navigating to it. Detail disclosures use native `details`/`summary`; their plus marker rotates when open.
+Each project combines an interface capture, description, factual highlights, technology list, and applicable public links. Little by Little, SheetShift, Signal Desk, and Osmanthus are in development. Coach JM Prime is live client work. SheetShift credits its collaborator. Signal Desk identifies its synthetic demo images and links to the public sign-in page. Internal links reveal projects hidden by filtering. Native details disclosures use a plus marker that rotates when open.
 
-Images retain links to their full-size local files, enhanced by the in-page dialog. Main screenshots show a hover/focus affordance on desktop; on narrow or touch layouts, the full-image action sits below each screenshot so it remains discoverable without hover. The About preview links directly to Little by Little, with its project action shown on hover/focus and below the image on touch layouts. Captions explain what each capture represents. Tall full-page captures open in a bounded, keyboard-focusable scroll region with contained scroll chaining; each newly loaded image starts at its top. No project image is AI-generated or a fictional product interface. The profile photograph comes from Michael's public GitHub profile.
+Images retain links to their full-size local files, enhanced by the in-page dialog. A visible “View full image” link sits below each screenshot in the context panel, case studies, and galleries. The About preview uses the same placement for its link to Little by Little. Captions identify capture provenance. Gallery frames contain the complete source thumbnail. Links marked `data-full-page` open in a bounded, keyboard-focusable scroll region that starts at the top. The profile photograph comes from Michael's public GitHub profile.
 
 - `assets/images/writing-desk.png`, `story-library.png`, `chapter-context.png`, and `save-history.png` are unmodified images from [Little by Little's public website assets](https://github.com/Maxima01/Little-By-Little/tree/main/public/website). Exact source links and research context are in `PROJECT_RESEARCH.md`.
 - `assets/images/sheetshift.png` is a browser capture of the frontend preview built from [SheetShift's public project source](https://github.com/Maxima01/Sheetshift). The on-page caption explicitly states that conversion runs in the native application. This image is not evidence of a browser-based conversion workflow.
@@ -136,7 +161,7 @@ Images retain links to their full-size local files, enhanced by the in-page dial
 - Preserve the single profile/map nodes, native disclosures, full-image links, dialog focus restoration, reduced motion, and inline fallbacks.
 - Keep substantive explanations at body size and maintain the agreed section and project order.
 - Do not invent project outcomes, completion claims, credentials, testimonials, or product interfaces. Do not present SheetShift's frontend preview as a browser converter.
-- Do not hide required content behind animation or add shadows, decorative cards, or an additional typeface to this system. Keep the requested red gradient confined to the header.
+- Keep content available with reduced motion and use the established flat surfaces, typography, and square controls.
 
 
 ## Header and Osmanthus extension — 13 November 2026
@@ -212,3 +237,7 @@ Make the header programmatically focusable so the footer's Back to top link retu
 ## Intro copy — 16 November 2026
 
 Give the light-switch intro its own focus line about how Michael approaches a problem, keeping it distinct from the main portfolio headline while preserving the same accessible text for screen readers.
+
+## Desktop intro composition — 18 November 2026
+
+At the wide desktop breakpoint, center the identity and light switch within a width-capped scene so the portrait, copy, and control feel related across large displays. The identity reveals toward the left from the switch; phone and short-landscape layouts retain their existing vertical and compact compositions. The desktop context panel now rises with the page's reading direction when its section changes. Both transitions continue to honor reduced motion.

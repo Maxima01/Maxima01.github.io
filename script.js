@@ -17,9 +17,6 @@
   const entryFocusText = document.querySelector('#entry-focus-text');
   const entrySkip = document.querySelector('#entry-skip');
   const main = document.querySelector('#main');
-  const entryRole = 'Software developer · IT graduate';
-  const entryRoleAccessible = 'Software developer and IT graduate.';
-  const entryFocus = 'I start with the problem, learn the system, and shape the experience.';
   const introBackground = intro ? [...document.body.children].filter(element => element !== intro) : [];
   const introBackgroundInert = new Map(introBackground.map(element => [element, element.inert]));
   const entryTimeouts = new Set();
@@ -316,7 +313,7 @@
     setIntroBackgroundInert(true);
     document.body.classList.add('intro-open');
     loadEntryAtmosphere();
-    lightSwitch.focus({ preventScroll: true });
+    lightSwitch.focus();
     lightSwitch.addEventListener('click', () => {
       if (entryFinishing) return;
       if (intro.classList.contains('is-lit')) {
@@ -324,12 +321,10 @@
         finishEntry();
         return;
       }
-      entryRoleText.textContent = entryRole;
-      entryFocusText.textContent = entryFocus;
       intro.classList.add('is-lit');
       lightSwitch.setAttribute('aria-pressed', 'true');
       lightSwitchLabel.textContent = 'Enter portfolio';
-      if (entryAnnouncement) entryAnnouncement.textContent = `${entryRoleAccessible} ${entryFocus} The light is on. Press the switch again to enter the portfolio, or use Escape to skip.`;
+      if (entryAnnouncement) entryAnnouncement.textContent = `${entryRoleText.textContent}. ${entryFocusText.textContent} The light is on. Press the switch again to enter the portfolio, or use Escape to skip.`;
       playSwitchSound('on');
     });
     entrySkip.addEventListener('click', () => finishEntry({ skip: true }));
@@ -425,7 +420,7 @@
       outgoingImage.alt = '';
       outgoingImage.setAttribute('aria-hidden', 'true');
       outgoingImage.classList.add('stage-image-outgoing');
-      stageLink.insertBefore(outgoingImage, stageImage);
+      stageImage.after(outgoingImage);
     }
     currentProject = project;
     stageLink.dataset.project = project.id;
@@ -508,7 +503,7 @@
       }
     }
     if (!root.classList.contains('panel-open')) return;
-    move(view, [{ opacity: .2, transform: 'translateX(-18px)' }, { opacity: 1, transform: 'none' }], 420);
+    move(view, [{ opacity: .24, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 300);
   }
 
   // One reading line handles short sections, long articles, and upward scrolling.
@@ -695,7 +690,7 @@
   let requestedImageIndex = -1;
   let imageLoadRequest = 0;
   let swipeStart = null;
-  let viewerHelpBase = 'Press Esc or click outside the image to close.';
+  let viewerHelpBase = 'Press Esc or click outside the viewer to close.';
   const warmedViewerImages = new Set();
   if (viewer && typeof viewer.showModal === 'function') {
     function warmViewerNeighbors(index) {
@@ -743,11 +738,11 @@
           viewerImage.width = imageWidth;
           viewerImage.height = imageHeight;
         }
-        const isTallImage = imageWidth > 0 && imageHeight > imageWidth * 1.5;
-        viewerFigure.classList.toggle('viewer-figure-tall', isTallImage);
-        if (isTallImage) viewerFigure.setAttribute('tabindex', '0');
+        const isFullPage = link.hasAttribute('data-full-page');
+        viewerFigure.classList.toggle('viewer-figure-tall', isFullPage);
+        if (isFullPage) viewerFigure.setAttribute('tabindex', '0');
         else if (document.activeElement !== viewerFigure) viewerFigure.removeAttribute('tabindex');
-        viewerHelp.textContent = isTallImage ? `Tab to the image, then use Page Down or scroll within it to inspect the full page. ${viewerHelpBase}` : viewerHelpBase;
+        viewerHelp.textContent = isFullPage ? `Tab to the image, then use Page Down or scroll within it to inspect the full page. ${viewerHelpBase}` : viewerHelpBase;
         viewerCaption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || source.alt;
         viewerPosition.textContent = imageSequence.length > 1 ? `${index + 1} of ${imageSequence.length}` : '';
         if (announce && announceReady) viewerAnnouncement.textContent = `Image ${index + 1} of ${imageSequence.length}: ${source.alt}`;
@@ -851,7 +846,7 @@
         ? project?.querySelector('.image-link') || null
         : project && stageLink.dataset.project === project.id ? stageLink : null;
       imageSequence = project
-        ? [...project.querySelectorAll('.image-link, .screenshot-gallery a')].filter(candidate => !candidate.closest('[hidden], [inert], details:not([open])'))
+        ? [...project.querySelectorAll('.image-link, .screenshot-gallery a')].filter(candidate => !candidate.closest('[hidden], [inert]'))
         : [];
       let startIndex = imageSequence.findIndex(candidate => candidate.href === link.href);
       if (startIndex < 0) {
@@ -862,7 +857,7 @@
       requestedImageIndex = -1;
       viewerNavigation.hidden = imageSequence.length < 2;
       const touchInput = window.matchMedia('(any-pointer: coarse)').matches;
-      const closeHint = `Press Esc or ${touchInput ? 'tap' : 'click'} outside the image to close.`;
+      const closeHint = `Press Esc or ${touchInput ? 'tap' : 'click'} outside the viewer to close.`;
       viewerHelpBase = imageSequence.length > 1
         ? `${touchInput ? 'Swipe or use Previous and Next to browse. Arrow keys also work.' : 'Use the Left and Right Arrow keys or Previous and Next to browse.'} ${closeHint}`
         : closeHint;
@@ -933,7 +928,7 @@
       viewerAnnouncement.textContent = '';
       viewerFigure.classList.remove('viewer-figure-tall');
       viewerFigure.removeAttribute('tabindex');
-      viewerHelpBase = 'Press Esc or click outside the image to close.';
+      viewerHelpBase = 'Press Esc or click outside the viewer to close.';
       viewerHelp.textContent = viewerHelpBase;
       const canRestoreFocus = element => element?.isConnected
         && element.getClientRects().length > 0
