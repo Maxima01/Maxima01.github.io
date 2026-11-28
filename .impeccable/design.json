@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T08:23:13Z",
+  "generatedAt": "2026-11-28T06:42:32Z",
   "title": "Design System: Michael Don Alaiza — Portfolio",
   "extensions": {
     "colorMeta": {
@@ -14,11 +14,11 @@
       },
       "ground": {
         "role": "neutral",
-        "displayName": "Gray ground"
+        "displayName": "Warm ground"
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Gray surface"
+        "displayName": "Warm surface"
       },
       "ink": {
         "role": "neutral",
@@ -35,12 +35,16 @@
       "header-muted": {
         "role": "secondary",
         "displayName": "Header secondary text"
+      },
+      "room-ground": {
+        "role": "neutral",
+        "displayName": "Studio ground"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "About, software statement, Approach, and Contact headings."
+        "purpose": "Studio and portfolio cover display, software statement, Approach, and Contact."
       },
       "heading": {
         "displayName": "Heading",
@@ -74,7 +78,7 @@
       {
         "name": "display-lines",
         "value": "800ms; 90ms stagger",
-        "purpose": "About and software statement headings rise once."
+        "purpose": "Heading line entrances after the intro."
       },
       {
         "name": "panel-view",
@@ -90,6 +94,11 @@
         "name": "reduced-motion",
         "value": "No travel, scale, or smooth scrolling; 120ms color and opacity transitions",
         "purpose": "State feedback for visitors who request reduced motion."
+      },
+      {
+        "name": "studio-screen",
+        "value": "One 2.7s screen warm-up",
+        "purpose": "The rocker expands a thin band of light while the developer’s portrait, name, and introduction appear on the screen."
       }
     ],
     "breakpoints": [
@@ -102,34 +111,35 @@
         "value": "max-width: 800px"
       },
       {
-        "name": "Flowing intro grid",
-        "value": "max-width: 760px"
-      },
-      {
-        "name": "Compact portrait intro",
-        "value": "max-width: 640px and max-height: 650px"
-      },
-      {
-        "name": "Compact landscape intro",
-        "value": "max-width: 760px and max-height: 620px and orientation: landscape"
-      },
-      {
         "name": "Stacked navigation",
         "value": "max-width: 620px"
       },
       {
         "name": "Phone gallery",
         "value": "max-width: 540px"
+      },
+      {
+        "name": "Stacked studio composition",
+        "value": "max-width: 760px and orientation: portrait"
+      },
+      {
+        "name": "Short studio viewport",
+        "value": "max-height: 620px and orientation: landscape"
+      },
+      {
+        "name": "Stacked portfolio cover",
+        "value": "max-width: 850px"
       }
     ],
     "layout": {
       "container": "1500px maximum with safe-area-aware gutters",
       "readingContainer": "1200px maximum when the panel is closed on a wide, tall viewport",
-      "desktopSplit": "42% context panel and 58% reading column",
+      "desktopSplit": "A full-width cover precedes the sticky 42% context panel and 58% reading column.",
       "projectGrid": "1.4fr image and 1fr text in the wide inline layout. Equal columns through 1099px and stacked through 800px.",
       "projectImageAspectRatio": "8 / 5 for standard preview frames and 59 / 41 for Osmanthus. Gallery frames contain the entire thumbnail.",
       "galleryColumns": "Three for Little by Little and two for the concept galleries. One column in the desktop reading panel and at phone widths.",
-      "screenshotAction": "Underlined action below the image, with at least 44px of height."
+      "screenshotAction": "Underlined action below the image, with at least 44px of height.",
+      "featuredProject": "The cover starts with Little by Little and can browse all five case studies."
     },
     "accessibility": {
       "focus": "3px outlines with a 5px offset for common controls. Screenshot links and the context panel scroll region use inset outlines.",
@@ -137,7 +147,7 @@
       "filters": "Native buttons with aria-pressed and a polite result-count announcement.",
       "disclosures": "Native details and summary with direct content and image links.",
       "images": "Descriptive alternatives, dimensions, lazy loading, and full gallery access from the main preview.",
-      "withoutJavaScript": "All projects, navigation, gallery disclosures, direct image links, and public destinations remain available."
+      "withoutJavaScript": "The portfolio opens directly with the Little by Little cover, all project articles, native disclosures, and image links."
     },
     "implementation": {
       "route": "index.html",
@@ -145,18 +155,28 @@
       "buildPath": "code-led",
       "approvedComp": null,
       "direction": "Split-stage",
-      "drawSeed": 688487477,
-      "paletteAdaptation": "Light reading surfaces with a solid oxblood header and a neutral context panel.",
+      "drawSeed": 742896876,
+      "paletteAdaptation": "Light warm paper, charcoal, oxblood, and a scoped dark studio palette.",
       "runtime": "Static HTML, CSS, and JavaScript with a locally vendored Three.js renderer for the entry atmosphere and header mark.",
       "sourceFiles": [
         "index.html",
         "styles.css",
+        "assets/css/reading.css",
+        "assets/css/osmanthus.css",
+        "assets/css/approach.css",
         "script.js",
         "DESIGN.md",
         "PRODUCT.md",
         "PROJECT_RESEARCH.md"
       ],
       "assetProvenance": [
+        {
+          "files": [
+            "assets/images/michael-alaiza.jpg"
+          ],
+          "kind": "Profile portrait",
+          "details": "Michael’s portrait appears on a frameless monitor drawn in CSS."
+        },
         {
           "files": [
             "assets/images/writing-desk.png",
@@ -178,6 +198,17 @@
         },
         {
           "files": [
+            "assets/images/osmanthus-behavior.png",
+            "assets/images/osmanthus-timeline.png",
+            "assets/images/osmanthus-inspection.png",
+            "assets/images/osmanthus-installation.png",
+            "assets/images/osmanthus-event-details.png"
+          ],
+          "kind": "Local Slint desktop captures",
+          "details": "The 28 November 2026 build rendered all five views with synthetic fixtures."
+        },
+        {
+          "files": [
             "assets/fonts/epilogue-regular.ttf",
             "assets/fonts/epilogue-bold.ttf",
             "assets/fonts/epilogue-black.ttf"
@@ -190,12 +221,12 @@
   },
   "components": [
     {
-      "name": "Primary action",
+      "name": "Cover action",
       "kind": "button",
-      "refersTo": "button-primary",
+      "refersTo": "button-cover",
       "description": "Oxblood navigation action with a down arrow for the Work section.",
       "html": "<a class=\"button\" href=\"#work\">Explore my work <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v16M5 13l7 7 7-7\"/></svg></a>",
-      "css": ".button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:56px;padding:17px 22px;font:700 .875rem/1.65 Epilogue,Arial,sans-serif;text-decoration:none;transition:transform 180ms cubic-bezier(.16,1,.3,1)}.button:active{transform:scale(.97)}.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.button:active{transform:none}}.button{background:var(--accent,#7d0c14);color:var(--on-accent,#eeeeec)}.button:focus-visible{outline:3px solid var(--accent,#7d0c14);outline-offset:5px}"
+      "css": ".button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:14px 22px;border-radius:100px;font:700 .875rem/1.65 Epilogue,Arial,sans-serif;text-decoration:none;transition:transform 180ms cubic-bezier(.16,1,.3,1)}.button:active{transform:scale(.97)}.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.button:active{transform:none}}.button{background:var(--accent,#831b29);color:var(--on-accent,#f7f5ef)}.button:focus-visible{outline:3px solid var(--accent,#831b29);outline-offset:5px}"
     },
     {
       "name": "Reversed contact action",
@@ -203,7 +234,7 @@
       "refersTo": "button-light",
       "description": "Paper action on the oxblood footer with the new-tab arrow.",
       "html": "<div class=\"contact-section\"><a class=\"button button-light\" href=\"https://www.linkedin.com/in/michael-don-alaiza-b566ab263/\" target=\"_blank\" rel=\"noopener noreferrer\">Connect on LinkedIn <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg><span class=\"sr-only\"> (opens in a new tab)</span></a></div>",
-      "css": ".button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:56px;padding:17px 22px;font:700 .875rem/1.65 Epilogue,Arial,sans-serif;text-decoration:none;transition:transform 180ms cubic-bezier(.16,1,.3,1)}.button:active{transform:scale(.97)}.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.button:active{transform:none}}.contact-section{background:var(--accent,#7d0c14);padding:24px}.button-light{background:var(--paper,#eeeeec);color:var(--accent,#7d0c14)}.button-light:focus-visible{outline:3px solid var(--paper,#eeeeec);outline-offset:5px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
+      "css": ".button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:56px;padding:17px 22px;font:700 .875rem/1.65 Epilogue,Arial,sans-serif;text-decoration:none;transition:transform 180ms cubic-bezier(.16,1,.3,1)}.button:active{transform:scale(.97)}.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.button:active{transform:none}}.contact-section{background:var(--accent,#831b29);padding:24px}.button-light{background:var(--paper,#f7f5ef);color:var(--accent,#831b29)}.button-light:focus-visible{outline:3px solid var(--paper,#f7f5ef);outline-offset:5px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
     },
     {
       "name": "Project filters",
@@ -211,38 +242,38 @@
       "refersTo": "filter-selected",
       "description": "Flat controls with visible counts and a programmatically selected state.",
       "html": "<div class=\"filters\" role=\"group\" aria-label=\"Filter projects\"><button type=\"button\" aria-pressed=\"true\">All projects <span>5</span></button><button type=\"button\" aria-pressed=\"false\">Hosted pages <span>3</span></button><button type=\"button\" aria-pressed=\"false\">In development <span>4</span></button></div>",
-      "css": ".filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;padding:12px 14px;background:var(--ground,#e2e2e2);color:var(--ink,#271f20);font:400 .875rem/1.65 Epilogue,Arial,sans-serif;cursor:pointer}.filters button[aria-pressed=true]{background:var(--accent,#7d0c14);color:var(--on-accent,#eeeeec)}.filters button:not([aria-pressed=true]):hover{background:var(--surface,#d6d6d6)}.filters button:focus-visible{outline:3px solid var(--accent,#7d0c14);outline-offset:5px}.filters span{font-variant-numeric:tabular-nums}"
+      "css": ".filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;padding:12px 14px;background:var(--ground,#ede9e2);color:var(--ink,#231c1d);font:400 .875rem/1.65 Epilogue,Arial,sans-serif;cursor:pointer}.filters button[aria-pressed=true]{background:var(--accent,#831b29);color:var(--on-accent,#f7f5ef)}.filters button:not([aria-pressed=true]):hover{background:var(--surface,#dfdad1)}.filters button:focus-visible{outline:3px solid var(--accent,#831b29);outline-offset:5px}.filters span{font-variant-numeric:tabular-nums}"
     },
     {
       "name": "Technology list",
       "kind": "custom",
       "description": "Muted inline technology names.",
       "html": "<ul class=\"tech-stack\" aria-label=\"Technology stack\"><li>TypeScript</li><li>React Native</li><li>Expo</li><li>Electron</li></ul>",
-      "css": ".tech-stack{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}.tech-stack li{color:var(--muted,#68575a);padding-right:12px;font:400 .875rem/1.65 Epilogue,Arial,sans-serif}"
+      "css": ".tech-stack{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}.tech-stack li{color:var(--muted,#5c5553);padding-right:12px;font:400 .875rem/1.65 Epilogue,Arial,sans-serif}"
     },
     {
       "name": "Main navigation",
       "kind": "nav",
       "description": "Light navigation on solid oxblood with a visible current-section underline.",
       "html": "<div class=\"site-header\"><nav aria-label=\"Main navigation\"><a href=\"#about\" aria-current=\"location\">About</a><a href=\"#work\">Work</a><a href=\"#approach\">Approach</a><a class=\"nav-contact\" href=\"#contact\">Let’s talk <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v16M5 13l7 7 7-7\"/></svg></a></nav></div>",
-      "css": ".site-header{background:var(--accent,#7d0c14);color:var(--on-accent,#eeeeec);padding:12px 20px}.site-header nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}.site-header nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;font:400 .875rem/1.65 Epilogue,Arial,sans-serif;text-decoration:none}.site-header nav a::after{content:\"\";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease}.site-header nav a:is([aria-current],:hover,:focus-visible)::after{transform:scaleX(1)}.site-header nav a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.site-header nav .nav-contact{gap:12px;font-weight:700}.nav-contact svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}"
+      "css": ".site-header{background:var(--accent,#831b29);color:var(--on-accent,#f7f5ef);padding:12px 20px}.site-header nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}.site-header nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;font:400 .875rem/1.65 Epilogue,Arial,sans-serif;text-decoration:none}.site-header nav a::after{content:\"\";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease}.site-header nav a:is([aria-current],:hover,:focus-visible)::after{transform:scaleX(1)}.site-header nav a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.site-header nav .nav-contact{gap:12px;font-weight:700}.nav-contact svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}"
     },
     {
       "name": "Project disclosure",
       "kind": "custom",
       "description": "A native expandable section with a rotating plus.",
       "html": "<details class=\"project-details\"><summary>Inside the build <span aria-hidden=\"true\">+</span></summary><p>The Tauri interface and Rust CLI use the same conversion engine.</p></details>",
-      "css": ".project-details{color:var(--ink,#271f20);font:400 1rem/1.65 Epilogue,Arial,sans-serif}.project-details summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:62px;padding-block:16px;font-size:.875rem;font-weight:700;list-style:none;cursor:pointer;color:var(--accent,#7d0c14)}.project-details summary::-webkit-details-marker{display:none}.project-details summary span{font-size:1.5rem;font-weight:400;transition:transform 180ms ease}.project-details[open] summary span{transform:rotate(45deg)}.project-details summary:focus-visible{outline:3px solid var(--accent,#7d0c14);outline-offset:5px}@media(prefers-reduced-motion:reduce){.project-details summary span{transition:none}}"
+      "css": ".project-details{color:var(--ink,#231c1d);font:400 1rem/1.65 Epilogue,Arial,sans-serif}.project-details summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:62px;padding-block:16px;font-size:.875rem;font-weight:700;list-style:none;cursor:pointer;color:var(--accent,#831b29)}.project-details summary::-webkit-details-marker{display:none}.project-details summary span{font-size:1.5rem;font-weight:400;transition:transform 180ms ease}.project-details[open] summary span{transform:rotate(45deg)}.project-details summary:focus-visible{outline:3px solid var(--accent,#831b29);outline-offset:5px}@media(prefers-reduced-motion:reduce){.project-details summary span{transition:none}}"
     }
   ],
   "narrative": {
     "northStar": "Split-stage",
-    "overview": "Real project interfaces stay beside their case studies on wide screens and move inline on smaller screens. Epilogue, paper, gray, and solid oxblood carry the same reading hierarchy across layouts.",
+    "overview": "On first visit, a physical switch wakes a monitor that introduces Michael. The light portfolio cover browses projects before the case studies continue beside contextual previews on wide screens.",
     "keyCharacteristics": [
-      "Self-hosted Epilogue and square controls.",
-      "Neutral desktop context panel with an oxblood header and footer.",
-      "Project captures with visible image actions and provenance captions.",
-      "Native links, disclosures, and an inline reading layout when JavaScript is unavailable."
+      "Self-hosted Epilogue, oxblood, warm paper, and the figure-eight mark.",
+      "A dark room with a rocker switch, a slowly warming monitor, and the developer’s portrait.",
+      "A full-width cover with a browsable project feature and inline toolkit disclosure.",
+      "Native links, disclosures, and a complete reading layout when JavaScript is unavailable."
     ],
     "rules": [
       {
@@ -252,20 +283,19 @@
       },
       {
         "name": "Screenshot links",
-        "body": "Keep the image action visible below the capture in every layout.",
+        "body": "Keep the full-image action visible below each case-study capture and use the cover image to link to its case study.",
         "section": "components"
       }
     ],
     "dos": [
       "Do keep substantive explanations at the readable body size and use muted text for secondary information.",
-      "Do retain flat section fields, a consistent wrapper, and square controls.",
+      "Do use flat section fields, shared gutters, and a consistent reading rhythm.",
       "Do use actual project imagery with explicit provenance and preview captions.",
       "Do preserve keyboard focus, native link/disclosure behavior, reduced motion, and a complete no-JavaScript reading experience.",
       "Do update factual status, screenshots, and links together when the projects change."
     ],
     "donts": [
       "Don't replace evidence with invented project outcomes, fictional interfaces, or unsupported completion claims.",
-      "Don't add shadows, gradients, rounded card containers, or a second typeface to this established visual system without a deliberate redesign.",
       "Don't hide required content until an animation or script finishes.",
       "Don't present the SheetShift browser preview as a functioning web converter."
     ]

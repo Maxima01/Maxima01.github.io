@@ -22,9 +22,12 @@
   const entryTimeouts = new Set();
   let entryFinishing = false;
   let particleMarkImport = null;
-  let particleMarkObserver = null;
+  let particleMarkModule = null;
+  let particleMarkInView = !('IntersectionObserver' in window);
   let particleMarkLoadHandle = null;
   let particleMarkLoadGeneration = 0;
+  let particleMarkPlaying = true;
+  let particleMarkUsesFallback = true;
   let entryAtmosphereImport = null;
   let entryAtmosphereLoadHandle = null;
   let entryAtmosphereLoadGeneration = 0;
@@ -49,13 +52,14 @@
   const closePanel = document.querySelector('#panel-close');
   const reopenPanel = document.querySelector('#panel-reopen');
   const views = [...document.querySelectorAll('[data-panel]')];
-  const profile = document.querySelector('#profile-content');
-  const profileHome = document.querySelector('#profile-details .disclosure-body-inner');
   const map = document.querySelector('#development-map');
   const mapHome = document.querySelector('#approach-map-details .disclosure-body-inner');
+  const mapLayout = map?.querySelector('.map-layout');
+  const mapVisual = map?.querySelector('.map-visual');
+  const mapVisualHome = document.querySelector('#approach-visual-home');
+  const portfolioShell = document.querySelector('.portfolio-shell');
   const liveAnimations = new Set();
   const panelCopy = {
-    about: ['Profile & toolkit', 'About'],
     everyday: ['What I build for', 'Software for the everyday'],
     work: ['Inside the work', 'Selected work'],
     approach: ['The development map', 'From the system up'],
@@ -66,14 +70,35 @@
   let currentProject = null;
   let requestedProject = null;
   let previewRequest = 0;
-  let currentPanel = 'about';
+  let currentPanel = null;
   let readingTarget = readingTargets[0];
   let panelHidden = false;
   let scrollFrame = 0;
   let layoutChanging = false;
   let approachPathDrawn = false;
   let approachStepsRevealed = false;
+  const developmentSteps = [...(map?.querySelectorAll('.map-step-input') ?? [])];
   try { panelHidden = sessionStorage.getItem('portfolio-panel-hidden') === 'true'; } catch { /* Storage is optional. */ }
+
+  function syncDevelopmentStep() {
+    const selected = developmentSteps.find(input => input.checked);
+    if (portfolioShell && selected) {
+      portfolioShell.dataset.approachStep = selected.id.replace('development-step-', '');
+    }
+  }
+
+  function syncApproachVisual() {
+    if (!mapVisual || !mapVisualHome || !mapLayout) return;
+    const separate = root.classList.contains('panel-open');
+    const destination = separate
+      ? mapVisualHome
+      : mapLayout;
+    if (portfolioShell) portfolioShell.dataset.approachVisual = separate ? 'main' : 'inline';
+    if (mapVisual.parentElement !== destination) destination.append(mapVisual);
+  }
+
+  developmentSteps.forEach(input => input.addEventListener('change', syncDevelopmentStep));
+  syncDevelopmentStep();
 
   function move(element, keyframes, duration = 360, delay = 0, fill = 'none') {
     if (!element || reduceMotion.matches || !element.animate) return null;
@@ -97,32 +122,24 @@
   }
 
   function loadParticleMark() {
-    if (reduceMotion.matches || !particleMarkHost || particleMarkImport || particleMarkObserver || particleMarkLoadHandle) return;
-    if ('IntersectionObserver' in window) {
-      const bounds = particleMarkHost.getBoundingClientRect();
-      const nearViewport = bounds.bottom >= -48 && bounds.top <= window.innerHeight + 48;
-      if (!nearViewport) {
-        particleMarkObserver = new IntersectionObserver(entries => {
-          if (!entries.some(entry => entry.isIntersecting)) return;
-          particleMarkObserver?.disconnect();
-          particleMarkObserver = null;
-          scheduleParticleMarkImport();
-        }, { rootMargin: '48px' });
-        particleMarkObserver.observe(particleMarkHost);
-        return;
-      }
-    }
-    scheduleParticleMarkImport();
-  }
-
-  function scheduleParticleMarkImport() {
-    if (reduceMotion.matches || particleMarkImport || particleMarkLoadHandle) return;
+    if (location.protocol === 'file:' || reduceMotion.matches || particleMarkImport || particleMarkLoadHandle) return;
     const generation = ++particleMarkLoadGeneration;
     const startImport = () => {
       if (generation !== particleMarkLoadGeneration) return;
       particleMarkLoadHandle = null;
-      if (reduceMotion.matches) return;
-      particleMarkImport = import(new URL('./assets/js/particle-mark.js?v=20261116-7', document.baseURI)).catch(() => null);
+      if (reduceMotion.matches || document.hidden || !particleMarkInView || !particleMarkPlaying) return;
+      particleMarkImport = import(new URL('./assets/js/particle-mark.js?v=20261128-3', document.baseURI))
+        .then(module => {
+          particleMarkModule = module;
+          syncParticleMark();
+          return module;
+        })
+        .catch(() => {
+          particleMarkModule = null;
+          particleMarkUsesFallback = true;
+          syncParticleMark();
+          return null;
+        });
     };
     if (typeof window.requestIdleCallback === 'function') {
       particleMarkLoadHandle = {
@@ -135,13 +152,63 @@
   }
 
   function cancelParticleMarkLoad() {
-    particleMarkObserver?.disconnect();
-    particleMarkObserver = null;
     if (!particleMarkLoadHandle) return;
     particleMarkLoadGeneration += 1;
     if (particleMarkLoadHandle.kind === 'idle') window.cancelIdleCallback?.(particleMarkLoadHandle.id);
     else window.clearTimeout(particleMarkLoadHandle.id);
     particleMarkLoadHandle = null;
+  }
+
+  function syncParticleMark() {
+    if (!particleMarkHost) return;
+    const svg = particleMarkHost.querySelector('.particle-fallback');
+    const visible = particleMarkPlaying && particleMarkInView && !document.hidden && (!intro || intro.hidden);
+    particleMarkHost.disabled = false;
+    particleMarkHost.dataset.motion = visible ? 'playing' : 'paused';
+    particleMarkHost.setAttribute('aria-pressed', String(particleMarkPlaying));
+    particleMarkHost.title = particleMarkPlaying
+      ? 'Pause figure-eight animation'
+      : 'Play figure-eight animation';
+    if (svg?.pauseAnimations) {
+      if (visible && particleMarkUsesFallback) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }
+    particleMarkModule?.setPlaying(visible);
+    if (visible) loadParticleMark();
+  }
+
+  function setParticleMarkTempo() {
+    const duration = reduceMotion.matches ? 18 : 7;
+    particleMarkHost?.querySelectorAll('animateMotion').forEach((orbit, index) => {
+      orbit.setAttribute('dur', duration + 's');
+      orbit.setAttribute('begin', String(-duration * (index * .5 + .1)) + 's');
+    });
+  }
+
+  function setupParticleMark() {
+    if (!particleMarkHost) return;
+    setParticleMarkTempo();
+    particleMarkHost.addEventListener('click', () => {
+      particleMarkPlaying = !particleMarkPlaying;
+      syncParticleMark();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        particleMarkInView = entry.isIntersecting;
+        syncParticleMark();
+      }).observe(particleMarkHost);
+    }
+    particleMarkHost.addEventListener('particle-mark-renderer-ready', () => {
+      particleMarkUsesFallback = false;
+      syncParticleMark();
+    });
+    particleMarkHost.addEventListener('particle-mark-renderer-fallback', () => {
+      particleMarkUsesFallback = true;
+      syncParticleMark();
+    });
+    document.addEventListener('visibilitychange', syncParticleMark);
+    window.addEventListener('portfolio:intro-complete', syncParticleMark);
+    syncParticleMark();
   }
 
   function startEntryAtmosphereImport() {
@@ -162,7 +229,7 @@
   }
 
   function loadEntryAtmosphere() {
-    if (!intro || intro.hidden || reduceMotion.matches || entryFinishing || entryAtmosphereImport || entryAtmosphereLoadHandle) return;
+    if (location.protocol === 'file:' || !intro || intro.hidden || reduceMotion.matches || entryFinishing || entryAtmosphereImport || entryAtmosphereLoadHandle) return;
     const generation = ++entryAtmosphereLoadGeneration;
     const start = () => {
       if (generation !== entryAtmosphereLoadGeneration) return;
@@ -286,7 +353,6 @@
         if (themeColorMeta && portfolioThemeColor) themeColorMeta.content = portfolioThemeColor;
         setIntroBackgroundInert(false);
         closeAudioContext();
-        loadParticleMark();
         main.focus({ preventScroll: true });
         window.dispatchEvent(new Event('portfolio:intro-complete'));
       }, reduceMotion.matches ? 180 : 600);
@@ -297,13 +363,12 @@
 
   function setupPortfolioIntro() {
     if (!intro || !lightSwitch || !entrySkip || !entryRoleText || !entryFocusText || !main || window.location.hash) {
-      loadParticleMark();
       return;
     }
     let entered = false;
     try { entered = sessionStorage.getItem('portfolio-intro-complete') === 'true'; } catch { /* Storage is optional. */ }
-    if (entered) {
-      loadParticleMark();
+    const replayIntro = new URLSearchParams(window.location.search).get('intro') === '1';
+    if (entered && !replayIntro) {
       return;
     }
 
@@ -324,7 +389,7 @@
       intro.classList.add('is-lit');
       lightSwitch.setAttribute('aria-pressed', 'true');
       lightSwitchLabel.textContent = 'Enter portfolio';
-      if (entryAnnouncement) entryAnnouncement.textContent = `${entryRoleText.textContent}. ${entryFocusText.textContent} The light is on. Press the switch again to enter the portfolio, or use Escape to skip.`;
+      if (entryAnnouncement) entryAnnouncement.textContent = `Michael Don Alaiza. ${entryRoleText.textContent} ${entryFocusText.textContent} The light is on. Press the switch again to enter the portfolio, or use Escape to skip.`;
       playSwitchSound('on');
     });
     entrySkip.addEventListener('click', () => finishEntry({ skip: true }));
@@ -488,6 +553,7 @@
     stage.setAttribute('aria-label', panelCopy[name][1] + ': ' + panelCopy[name][0]);
     stageScroll.setAttribute('aria-label', panelCopy[name][0]);
     stage.dataset.section = name;
+    syncApproachVisual();
     if (name === 'approach') {
       const path = map.querySelector('.thought-path');
       if (path && !approachPathDrawn) {
@@ -522,7 +588,13 @@
     }
     readingTarget = active;
     const panel = active.matches('.project') ? 'work' : active.id;
-    showPanel(panel);
+    showPanel(panel === 'about' ? 'everyday' : panel);
+    reopenPanel.hidden = !desktop.matches || !panelHidden || panel === 'about';
+    if (!reopenPanel.hidden) {
+      const footerTop = document.getElementById('contact').getBoundingClientRect().top;
+      const clearance = Math.max(0, window.innerHeight - footerTop + 12);
+      reopenPanel.style.setProperty('--contact-clearance', clearance + 'px');
+    }
     if (panel === 'work') showProject(active.matches('.project') ? active : projects.find(project => !project.hidden && !project.inert));
     const navSection = panel === 'everyday' ? 'about' : panel;
     for (const link of navLinks) {
@@ -538,7 +610,6 @@
   function syncLayout() {
     const activeElement = document.activeElement;
     const stageHadFocus = stage.contains(activeElement);
-    const profileHadFocus = profile.contains(activeElement);
     const mapHadFocus = map.contains(activeElement);
     const reopenHadFocus = activeElement === reopenPanel;
     const open = desktop.matches && !panelHidden;
@@ -550,11 +621,11 @@
     reopenPanel.setAttribute('aria-expanded', String(open));
     if (open && reopenHadFocus) closePanel.focus({ preventScroll: true });
     else if (!open && (stageHadFocus || (reopenHadFocus && !reopenWillBeVisible))) main.focus({ preventScroll: true });
-    // Move the same accessible content; no duplicate IDs or separate mobile copies.
-    (open ? views.find(view => view.dataset.panel === 'about') : profileHome).append(profile);
+    // The process map follows the reading column on narrow screens.
     (open ? views.find(view => view.dataset.panel === 'approach') : mapHome).append(map);
     syncReading();
-    if (open && ((profileHadFocus && currentPanel !== 'about') || (mapHadFocus && currentPanel !== 'approach'))) {
+    syncApproachVisual();
+    if (open && mapHadFocus && currentPanel !== 'approach') {
       main.focus({ preventScroll: true });
     }
   }
@@ -591,14 +662,85 @@
   window.addEventListener('pageshow', scheduleReading);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleReading).observe(document.querySelector('.reading-stage'));
   setupPortfolioIntro();
+  setupParticleMark();
   syncLayout();
-  if (window.location.hash) {
-    requestAnimationFrame(() => {
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (target && !target.hidden && !target.inert) {
-        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  const coverControls = document.querySelector('.cover-controls');
+  if (coverControls && projects.length > 1) {
+    const coverLink = document.querySelector('#cover-link');
+    const coverImage = document.querySelector('#cover-image');
+    const coverTitle = document.querySelector('#cover-title');
+    const coverKind = document.querySelector('#cover-kind');
+    let coverIndex = 0;
+    let coverRequest = 0;
+    coverControls.hidden = false;
+    coverControls.addEventListener('click', async event => {
+      const control = event.target.closest('[data-cover-step]');
+      if (!control) return;
+      const direction = Number(control.dataset.coverStep);
+      const request = ++coverRequest;
+      coverIndex = (coverIndex + direction + projects.length) % projects.length;
+      const project = projects[coverIndex];
+      const title = project.querySelector('h3').textContent;
+      const picture = project.querySelector('.project-visual img');
+      if (!reduceMotion.matches && typeof picture.decode === 'function') {
+        const next = new Image();
+        next.src = picture.src;
+        try { await next.decode(); } catch { /* Keep the image's text alternative if loading fails. */ }
+      }
+      if (request !== coverRequest) return;
+
+      coverLink.querySelector('.cover-outgoing')?.remove();
+      const animate = !reduceMotion.matches && typeof coverImage.animate === 'function';
+      let previous;
+      if (animate) {
+        previous = coverImage.cloneNode(false);
+        previous.removeAttribute('id');
+        previous.className = 'cover-outgoing';
+        previous.alt = '';
+        previous.setAttribute('aria-hidden', 'true');
+        coverImage.before(previous);
+      }
+      coverLink.href = coverTitle.href = '#' + project.id;
+      coverLink.setAttribute('aria-label', 'Read the ' + title + ' case study');
+      coverLink.dataset.project = project.id;
+      coverImage.src = picture.src;
+      coverImage.alt = picture.alt;
+      coverTitle.textContent = title;
+      coverKind.textContent = project.querySelector('.project-status').firstChild.textContent.trim();
+      if (previous) {
+        const departure = move(previous, [
+          { opacity: 1, transform: 'translateX(0)' },
+          { opacity: 0, transform: 'translateX(' + (-direction * 24) + '%)' },
+        ], 280, 0, 'both');
+        departure.finished.then(() => previous.remove(), () => previous.remove());
+        move(coverImage, [
+          { opacity: 0, transform: 'translateX(' + (direction * 28) + '%)' },
+          { opacity: 1, transform: 'none' },
+        ], 380);
+        move(coverTitle.parentElement, [
+          { opacity: .35, transform: 'translateX(' + (direction * 10) + 'px)' },
+          { opacity: 1, transform: 'none' },
+        ], 280);
       }
     });
+  }
+  if (window.location.hash) {
+    const initialHash = window.location.hash;
+    const alignInitialTarget = () => {
+      if (window.location.hash !== initialHash) return;
+      const target = document.getElementById(initialHash.slice(1));
+      if (target?.getClientRects().length) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    requestAnimationFrame(alignInitialTarget);
+    // Font metrics and the browser's restored scroll position can settle after the first layout.
+    window.addEventListener('pageshow', async event => {
+      if (event.persisted) return;
+      await document.fonts?.ready;
+      const target = document.getElementById(initialHash.slice(1));
+      if (target && Math.abs(target.getBoundingClientRect().top) < window.innerHeight / 2) {
+        requestAnimationFrame(alignInitialTarget);
+      }
+    }, { once: true });
   }
 
   const filterGroup = document.querySelector('.filters');
@@ -648,15 +790,16 @@
   }
 
   function revealFilteredProject(target) {
-    if (!target?.matches('.project') || (!target.hidden && !target.inert)) return false;
+    const project = target?.closest('.project[data-status]');
+    if (!project || (!project.hidden && !project.inert)) return false;
     const allProjectsFilter = filterButtons.find(button => button.dataset.filter === 'all');
     if (!allProjectsFilter) return false;
     if (allProjectsFilter.getAttribute('aria-pressed') !== 'true') allProjectsFilter.click();
-    return !target.hidden && !target.inert;
+    return !project.hidden && !project.inert;
   }
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#project-"]');
+    const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     revealFilteredProject(document.getElementById(link.hash.slice(1)));
   });
@@ -977,6 +1120,8 @@
     });
   }
   reduceMotion.addEventListener('change', () => {
+    setParticleMarkTempo();
+    syncParticleMark();
     if (reduceMotion.matches) {
       cancelEntryAtmosphereLoad();
       cancelParticleMarkLoad();
@@ -986,7 +1131,6 @@
     } else {
       observeReveals();
       loadEntryAtmosphere();
-      if (!intro || intro.hidden) loadParticleMark();
     }
   });
 })();

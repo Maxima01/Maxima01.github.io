@@ -1,0 +1,82 @@
+.osmanthus-development {
+  margin-top: clamp(52px, 7vw, 104px);
+  scroll-margin-top: 24px;
+}
+
+.osmanthus-development h4 {
+  color: var(--project-ink);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  margin-bottom: 24px;
+}
+
+.osmanthus-milestones {
+  max-width: 61rem;
+  padding: 0 0 0 22px;
+  margin: 0;
+  list-style: none;
+}
+
+.osmanthus-milestones li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 6px clamp(16px, 3vw, 40px);
+  padding-bottom: 28px;
+}
+
+.osmanthus-milestones li::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: .55rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--project-ink);
+}
+
+.osmanthus-milestones li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: .95rem;
+  height: calc(100% - .4rem);
+  width: 1px;
+  background: color-mix(in srgb, var(--project-ink) 30%, transparent);
+}
+
+.osmanthus-milestones li:last-child {
+  padding-bottom: 0;
+}
+
+.osmanthus-milestones time {
+  color: var(--project-ink);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.osmanthus-milestones h5 {
+  margin: 0 0 6px;
+  color: var(--project-ink);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.osmanthus-milestones p {
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.osmanthus-next {
+  max-width: 62ch;
+  margin-top: 20px;
+  color: #514a48;
+  font-size: .875rem;
+}
+
+@media (max-width: 620px) {
+  .osmanthus-milestones li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

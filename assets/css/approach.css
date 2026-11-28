@@ -1,0 +1,338 @@
+#development-map {
+  container: development-map / inline-size;
+}
+
+#development-map .map-step-input {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 28px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+#development-map .map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3cqi, 32px);
+  margin-top: clamp(24px, 4cqi, 36px);
+}
+
+#development-map .thought-path {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#development-map .thought-path::before {
+  content: none;
+}
+
+#development-map .thought-path > li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+#development-map .map-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 66px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid transparent;
+  color: var(--reading-muted);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+#development-map .map-marker {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #a99f97;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--reading-ink);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+#development-map .map-step-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#development-map .map-step-title {
+  color: var(--reading-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+#development-map .map-step-summary {
+  color: var(--reading-muted);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+#development-map .map-intro {
+  display: grid;
+  gap: 5px;
+}
+
+#development-map .map-intro span {
+  color: var(--reading-accent);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+
+.map-visual {
+  container: map-art / inline-size;
+  min-width: 0;
+}
+
+.map-scene {
+  display: none;
+  min-height: 100%;
+  grid-template-rows: 1fr auto;
+  background: #f1efe9;
+}
+
+.map-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+
+.map-scene figcaption {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid #d7d1c8;
+}
+
+.map-scene svg text {
+  stroke: none;
+}
+
+.map-scene figcaption p {
+  color: var(--reading-ink);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+
+.map-scene .diagram-sheet {
+  fill: #f7f5ef;
+  stroke: #c3b9af;
+  stroke-width: 2;
+}
+
+.map-scene .diagram-output {
+  fill: var(--reading-accent);
+}
+
+.map-scene .diagram-output-text,
+.map-scene .diagram-node-accent-text {
+  fill: #fffaf4;
+}
+
+.map-scene .diagram-kicker {
+  fill: var(--reading-muted);
+  font: 700 14px Epilogue, Arial, sans-serif;
+  letter-spacing: .08em;
+}
+
+.map-scene .diagram-label {
+  fill: var(--reading-ink);
+  font: 700 19px Epilogue, Arial, sans-serif;
+}
+
+.map-scene .diagram-kicker.diagram-output-text,
+.map-scene .diagram-label.diagram-output-text,
+.map-scene .diagram-label.diagram-node-accent-text {
+  fill: #fffaf4;
+}
+
+.map-scene .diagram-main {
+  fill: var(--reading-ink);
+  font: 700 25px Epilogue, Arial, sans-serif;
+}
+
+.map-scene .diagram-note {
+  fill: var(--reading-muted);
+  font: 400 12px Epilogue, Arial, sans-serif;
+}
+
+.map-scene .diagram-rule {
+  fill: none;
+  stroke: #c3b9af;
+  stroke-width: 2;
+}
+
+.map-scene .diagram-connector {
+  fill: none;
+  stroke: var(--reading-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-scene .diagram-track {
+  fill: none;
+  stroke: #b5aaa2;
+  stroke-width: 2;
+}
+
+.map-scene .diagram-node {
+  fill: #f7f5ef;
+  stroke: #b5aaa2;
+  stroke-width: 2;
+}
+
+.map-scene .diagram-node-accent,
+.map-scene .diagram-check {
+  fill: var(--reading-accent);
+}
+
+.map-scene .diagram-output-line,
+.map-scene .diagram-check-mark {
+  fill: none;
+  stroke: #fffaf4;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#development-map:has(#development-step-idea:checked) .map-scene-idea,
+#development-map:has(#development-step-context:checked) .map-scene-context,
+#development-map:has(#development-step-system:checked) .map-scene-system,
+#development-map:has(#development-step-build:checked) .map-scene-build,
+#development-map:has(#development-step-test:checked) .map-scene-test {
+  display: grid;
+}
+
+.portfolio-shell[data-approach-step="idea"][data-approach-visual="main"] #approach-visual-home .map-scene-idea,
+.portfolio-shell[data-approach-step="context"][data-approach-visual="main"] #approach-visual-home .map-scene-context,
+.portfolio-shell[data-approach-step="system"][data-approach-visual="main"] #approach-visual-home .map-scene-system,
+.portfolio-shell[data-approach-step="build"][data-approach-visual="main"] #approach-visual-home .map-scene-build,
+.portfolio-shell[data-approach-step="test"][data-approach-visual="main"] #approach-visual-home .map-scene-test {
+  display: grid;
+}
+
+#development-map .map-step:has(input:checked) {
+  border-inline-start-color: var(--reading-accent);
+  background: #e0dcd4;
+  color: var(--reading-ink);
+}
+
+#development-map .map-step:has(input:checked) .map-marker {
+  border-color: var(--reading-accent);
+  background: var(--reading-accent);
+  color: #fffaf4;
+}
+
+#development-map .map-step:has(input:focus-visible) {
+  outline: 3px solid var(--reading-accent);
+  outline-offset: 3px;
+}
+
+@container development-map (min-width: 600px) {
+  #development-map .map-layout {
+    grid-template-columns: minmax(205px, .82fr) minmax(0, 1.18fr);
+    align-items: stretch;
+  }
+
+  #development-map .map-visual {
+    display: grid;
+  }
+
+  #development-map .map-scene {
+    min-height: 100%;
+  }
+}
+
+@container map-art (max-width: 599px) {
+  .map-scene .diagram-kicker { font-size: 18px }
+  .map-scene .diagram-label { font-size: 24px }
+  .map-scene .diagram-main { font-size: 32px }
+  .map-scene .diagram-note { font-size: 18px }
+}
+
+@media (min-width: 801px) {
+  #approach-body > #approach-map-details {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) and (min-height: 760px) {
+  html.panel-open #approach #approach-body {
+    display: block;
+  }
+
+  html.panel-open #approach #approach-map-details {
+    display: none;
+  }
+
+  html.panel-open #approach-visual-home {
+    display: block;
+    margin-top: 28px;
+  }
+
+  html.panel-open #approach-visual-home .map-visual {
+    display: grid;
+    width: 100%;
+  }
+
+  html.panel-open #approach-visual-home .map-scene {
+    min-height: 320px;
+  }
+}
+
+.portfolio-shell[data-approach-visual="main"] #development-map .map-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portfolio-shell[data-approach-visual="main"] #development-map .map-visual {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-scene {
+    animation: map-scene-arrive 260ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+@keyframes map-scene-arrive {
+  from { opacity: .55; transform: translateY(8px) }
+  to { opacity: 1; transform: none }
+}
+
+@media (forced-colors: active) {
+  #development-map .map-step,
+  #development-map .map-marker,
+  .map-scene .diagram-sheet,
+  .map-scene .diagram-output,
+  .map-scene .diagram-node,
+  .map-scene .diagram-node-accent,
+  .map-scene .diagram-check {
+    forced-color-adjust: auto;
+  }
+
+  #development-map .map-step:has(input:checked) {
+    border-inline-start-color: Highlight;
+  }
+}

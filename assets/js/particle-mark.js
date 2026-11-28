@@ -4,6 +4,17 @@ import * as THREE from '../vendor/three/three.module.min.js';
 const host = document.querySelector('#particle-mark');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let renderer;
+let requestedPlaying = true;
+let syncPlayback = () => {};
+
+export function setPlaying(playing) {
+  requestedPlaying = Boolean(playing);
+  syncPlayback();
+}
+
+function announceRenderer(state) {
+  host?.dispatchEvent(new Event(`particle-mark-renderer-${state}`));
+}
 
 function initializeWhenAllowed() {
   if (!host || reducedMotion.matches || renderer) return;
@@ -17,9 +28,7 @@ function initializeWhenAllowed() {
     renderer?.domElement.remove();
     renderer = null;
     host.removeAttribute('data-rendered');
-    host.disabled = true;
-    host.setAttribute('aria-label', 'Figure-eight mark animation');
-    host.title = 'Red and blue figure-eight mark';
+    announceRenderer('fallback');
     reducedMotion.removeEventListener('change', initializeWhenAllowed);
   }
 }
@@ -77,7 +86,6 @@ function initialize() {
   let frame = 0;
   const frameInterval = 1000 / 30;
   const frameTolerance = 0.5;
-  let paused = false;
   let visible = true;
   let disposed = false;
   let contextLost = false;
@@ -104,7 +112,8 @@ function initialize() {
       frame = requestAnimationFrame(tick);
       return;
     }
-    if (previous !== null) phase = (phase + Math.min(now - previous, 60) / 7600) % 1;
+    const orbitDuration = reducedMotion.matches ? 18000 : 7600;
+    if (previous !== null) phase = (phase + Math.min(now - previous, 60) / orbitDuration) % 1;
     previous = now;
     render();
     frame = requestAnimationFrame(tick);
@@ -113,22 +122,11 @@ function initialize() {
     cancelAnimationFrame(frame);
     frame = 0;
     previous = null;
-    const unavailable = reducedMotion.matches || contextLost;
-    const playing = !unavailable && !paused;
-    host.disabled = unavailable;
-    host.setAttribute('aria-pressed', String(playing));
-    host.setAttribute('aria-label', 'Figure-eight mark animation');
-    host.title = reducedMotion.matches
-      ? 'Animation paused for reduced motion'
-      : contextLost
-        ? 'Animation paused until graphics recover'
-        : playing
-          ? 'Pause figure-eight animation'
-          : 'Play figure-eight animation';
     if (disposed || contextLost) return;
     render();
-    if (!paused && !reducedMotion.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (requestedPlaying && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
+  syncPlayback = sync;
   function resize() {
     const { width, height } = host.getBoundingClientRect();
     if (!width || !height || contextLost || disposed) return;
@@ -142,18 +140,18 @@ function initialize() {
   observer.observe(host);
   const sizing = new ResizeObserver(resize);
   sizing.observe(host);
-  host.addEventListener('click', () => { paused = !paused; sync(); });
-  reducedMotion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   renderer.domElement.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     contextLost = true;
     host.removeAttribute('data-rendered');
+    announceRenderer('fallback');
     sync();
   });
   renderer.domElement.addEventListener('webglcontextrestored', () => {
     contextLost = false;
     host.setAttribute('data-rendered', '');
+    announceRenderer('ready');
     resize();
     sync();
   });
@@ -164,7 +162,6 @@ function initialize() {
     disposed = true;
     observer.disconnect();
     sizing.disconnect();
-    reducedMotion.removeEventListener('change', sync);
     document.removeEventListener('visibilitychange', sync);
     scene.traverse(object => {
       object.geometry?.dispose();
@@ -175,7 +172,10 @@ function initialize() {
   addEventListener('pageshow', event => { if (event.persisted) sync(); });
   resize();
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!disposed && !contextLost) host.setAttribute('data-rendered', '');
+    if (!disposed && !contextLost) {
+      host.setAttribute('data-rendered', '');
+      announceRenderer('ready');
+    }
   }));
   sync();
 }
