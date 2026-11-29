@@ -225,14 +225,6 @@
   display: grid;
 }
 
-.portfolio-shell[data-approach-step="idea"][data-approach-visual="main"] #approach-visual-home .map-scene-idea,
-.portfolio-shell[data-approach-step="context"][data-approach-visual="main"] #approach-visual-home .map-scene-context,
-.portfolio-shell[data-approach-step="system"][data-approach-visual="main"] #approach-visual-home .map-scene-system,
-.portfolio-shell[data-approach-step="build"][data-approach-visual="main"] #approach-visual-home .map-scene-build,
-.portfolio-shell[data-approach-step="test"][data-approach-visual="main"] #approach-visual-home .map-scene-test {
-  display: grid;
-}
-
 #development-map .map-step:has(input:checked) {
   border-inline-start-color: var(--reading-accent);
   background: #e0dcd4;
@@ -276,38 +268,6 @@
   #approach-body > #approach-map-details {
     grid-column: 1 / -1;
   }
-}
-
-@media (min-width: 1100px) and (min-height: 760px) {
-  html.panel-open #approach #approach-body {
-    display: block;
-  }
-
-  html.panel-open #approach #approach-map-details {
-    display: none;
-  }
-
-  html.panel-open #approach-visual-home {
-    display: block;
-    margin-top: 28px;
-  }
-
-  html.panel-open #approach-visual-home .map-visual {
-    display: grid;
-    width: 100%;
-  }
-
-  html.panel-open #approach-visual-home .map-scene {
-    min-height: 320px;
-  }
-}
-
-.portfolio-shell[data-approach-visual="main"] #development-map .map-layout {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.portfolio-shell[data-approach-visual="main"] #development-map .map-visual {
-  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

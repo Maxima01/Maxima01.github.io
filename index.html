@@ -13,11 +13,13 @@
   <link rel="preload" href="./assets/fonts/epilogue-black.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/fonts/epilogue-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/fonts/epilogue-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261128-3">
-  <link rel="stylesheet" href="./assets/css/reading.css?v=20261128-3">
-  <link rel="stylesheet" href="./assets/css/approach.css?v=20261128-1">
+  <script src="./assets/js/theme.js?v=20261128"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261128-4">
+  <link rel="stylesheet" href="./assets/css/reading.css?v=20261128-4">
+  <link rel="stylesheet" href="./assets/css/approach.css?v=20261128-2">
   <link rel="stylesheet" href="./assets/css/osmanthus.css?v=20261128">
-  <script src="./script.js?v=20261128-3" defer></script>
+  <link rel="stylesheet" href="./assets/css/theme.css?v=20261128">
+  <script src="./script.js?v=20261128-4" defer></script>
 </head>
 <body>
   <section class="portfolio-intro" id="portfolio-intro" role="dialog" aria-modal="true" aria-label="Michael Don Alaiza’s portfolio introduction" aria-describedby="entry-instructions" hidden>
@@ -70,6 +72,13 @@
         </svg>
       </button>
       <a class="wordmark" href="#top" aria-label="Michael Don Alaiza, home">Michael Don Alaiza<span>Software developer</span></a>
+    </div>
+    <div class="theme-control" hidden>
+      <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-label="Night mode" aria-checked="false">
+        <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-lever"></span></span>
+        <span class="theme-switch-label" aria-hidden="true">Light</span>
+      </button>
+      <button class="theme-auto" id="theme-auto" type="button" aria-label="Use device time for theme" hidden>Auto</button>
     </div>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
@@ -175,7 +184,11 @@
         <a href="#project-osmanthus" data-preview="project-osmanthus">Osmanthus</a>
       </nav>
       </div>
-      <div class="stage-view" data-panel="approach" hidden></div>
+      <div class="stage-view approach-panel" data-panel="approach" hidden>
+        <h2>How an idea takes shape</h2>
+        <p class="panel-lead">Follow a Little by Little draft from a dropped connection to a verified offline save.</p>
+        <a class="panel-link" href="#approach-map-details">Explore the development map</a>
+      </div>
       <div class="stage-view contact-panel" data-panel="contact" hidden>
         <h2>Start with<br>an idea.</h2>
         <p class="panel-lead">A useful tool. A website. A problem worth figuring out.</p>
@@ -510,7 +523,6 @@
             </div>
             </div></div>
           </details>
-          <div class="approach-visual-home" id="approach-visual-home"></div>
         </div>
       </div>
     </section>

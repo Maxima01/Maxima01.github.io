@@ -2,10 +2,8 @@
   'use strict';
 
   const root = document.documentElement;
-  root.classList.add('js-enabled');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const portfolioThemeColor = themeColorMeta?.content;
-  const introThemeColor = getComputedStyle(root).getPropertyValue('--room-ground').trim();
+  const fallbackThemeColor = themeColorMeta?.content;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const intro = document.querySelector('#portfolio-intro');
   const entryAnnouncement = document.querySelector('#entry-announcement');
@@ -52,12 +50,6 @@
   const closePanel = document.querySelector('#panel-close');
   const reopenPanel = document.querySelector('#panel-reopen');
   const views = [...document.querySelectorAll('[data-panel]')];
-  const map = document.querySelector('#development-map');
-  const mapHome = document.querySelector('#approach-map-details .disclosure-body-inner');
-  const mapLayout = map?.querySelector('.map-layout');
-  const mapVisual = map?.querySelector('.map-visual');
-  const mapVisualHome = document.querySelector('#approach-visual-home');
-  const portfolioShell = document.querySelector('.portfolio-shell');
   const liveAnimations = new Set();
   const panelCopy = {
     everyday: ['What I build for', 'Software for the everyday'],
@@ -71,34 +63,22 @@
   let requestedProject = null;
   let previewRequest = 0;
   let currentPanel = null;
+  let currentNavSection = null;
   let readingTarget = readingTargets[0];
   let panelHidden = false;
   let scrollFrame = 0;
   let layoutChanging = false;
-  let approachPathDrawn = false;
-  let approachStepsRevealed = false;
-  const developmentSteps = [...(map?.querySelectorAll('.map-step-input') ?? [])];
   try { panelHidden = sessionStorage.getItem('portfolio-panel-hidden') === 'true'; } catch { /* Storage is optional. */ }
 
-  function syncDevelopmentStep() {
-    const selected = developmentSteps.find(input => input.checked);
-    if (portfolioShell && selected) {
-      portfolioShell.dataset.approachStep = selected.id.replace('development-step-', '');
-    }
+  function syncThemeColor() {
+    if (!themeColorMeta) return;
+    const styles = getComputedStyle(root);
+    const color = intro && !intro.hidden
+      ? styles.getPropertyValue('--room-ground')
+      : styles.getPropertyValue('--chrome-color') || styles.getPropertyValue('--accent');
+    themeColorMeta.content = color.trim() || fallbackThemeColor;
   }
-
-  function syncApproachVisual() {
-    if (!mapVisual || !mapVisualHome || !mapLayout) return;
-    const separate = root.classList.contains('panel-open');
-    const destination = separate
-      ? mapVisualHome
-      : mapLayout;
-    if (portfolioShell) portfolioShell.dataset.approachVisual = separate ? 'main' : 'inline';
-    if (mapVisual.parentElement !== destination) destination.append(mapVisual);
-  }
-
-  developmentSteps.forEach(input => input.addEventListener('change', syncDevelopmentStep));
-  syncDevelopmentStep();
+  window.addEventListener('portfolio:theme-change', syncThemeColor);
 
   function move(element, keyframes, duration = 360, delay = 0, fill = 'none') {
     if (!element || reduceMotion.matches || !element.animate) return null;
@@ -350,7 +330,7 @@
         intro.hidden = true;
         intro.classList.remove('is-lit', 'is-darkening', 'is-leaving');
         root.classList.remove('intro-visible');
-        if (themeColorMeta && portfolioThemeColor) themeColorMeta.content = portfolioThemeColor;
+        syncThemeColor();
         setIntroBackgroundInert(false);
         closeAudioContext();
         main.focus({ preventScroll: true });
@@ -373,7 +353,6 @@
     }
 
     intro.hidden = false;
-    if (themeColorMeta && introThemeColor) themeColorMeta.content = introThemeColor;
     root.classList.add('intro-visible');
     setIntroBackgroundInert(true);
     document.body.classList.add('intro-open');
@@ -553,23 +532,8 @@
     stage.setAttribute('aria-label', panelCopy[name][1] + ': ' + panelCopy[name][0]);
     stageScroll.setAttribute('aria-label', panelCopy[name][0]);
     stage.dataset.section = name;
-    syncApproachVisual();
-    if (name === 'approach') {
-      const path = map.querySelector('.thought-path');
-      if (path && !approachPathDrawn) {
-        approachPathDrawn = true;
-        if (reduceMotion.matches) path.classList.add('path-drawn');
-        else requestAnimationFrame(() => path.classList.add('path-drawn'));
-      }
-      if (!approachStepsRevealed) {
-        approachStepsRevealed = true;
-        map.querySelectorAll('.thought-path > li').forEach((step, index) => {
-          move(step, [{ opacity: .25, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 420, index * 45);
-        });
-      }
-    }
     if (!root.classList.contains('panel-open')) return;
-    move(view, [{ opacity: .24, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 300);
+    move(view, [{ opacity: .55, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 340);
   }
 
   // One reading line handles short sections, long articles, and upward scrolling.
@@ -595,8 +559,12 @@
       const clearance = Math.max(0, window.innerHeight - footerTop + 12);
       reopenPanel.style.setProperty('--contact-clearance', clearance + 'px');
     }
-    if (panel === 'work') showProject(active.matches('.project') ? active : projects.find(project => !project.hidden && !project.inert));
+    if (panel === 'work' && root.classList.contains('panel-open')) {
+      showProject(active.matches('.project') ? active : projects.find(project => !project.hidden && !project.inert));
+    }
     const navSection = panel === 'everyday' ? 'about' : panel;
+    if (navSection === currentNavSection) return;
+    currentNavSection = navSection;
     for (const link of navLinks) {
       if (link.hash === '#' + navSection) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -610,7 +578,6 @@
   function syncLayout() {
     const activeElement = document.activeElement;
     const stageHadFocus = stage.contains(activeElement);
-    const mapHadFocus = map.contains(activeElement);
     const reopenHadFocus = activeElement === reopenPanel;
     const open = desktop.matches && !panelHidden;
     const reopenWillBeVisible = desktop.matches && !open;
@@ -621,13 +588,7 @@
     reopenPanel.setAttribute('aria-expanded', String(open));
     if (open && reopenHadFocus) closePanel.focus({ preventScroll: true });
     else if (!open && (stageHadFocus || (reopenHadFocus && !reopenWillBeVisible))) main.focus({ preventScroll: true });
-    // The process map follows the reading column on narrow screens.
-    (open ? views.find(view => view.dataset.panel === 'approach') : mapHome).append(map);
     syncReading();
-    syncApproachVisual();
-    if (open && mapHadFocus && currentPanel !== 'approach') {
-      main.focus({ preventScroll: true });
-    }
   }
 
   function setPanelHidden(hidden) {
@@ -647,7 +608,7 @@
     else move(reopenPanel, [{ transform: 'translateY(6px)' }, { transform: 'none' }], 240);
     (hidden ? reopenPanel : closePanel).focus({ preventScroll: true });
     requestAnimationFrame(() => {
-      // Inline images and moved disclosure content finish their layout this frame.
+      // Inline content finishes reflowing this frame.
       window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
       layoutChanging = false;
       syncReading();
@@ -662,6 +623,7 @@
   window.addEventListener('pageshow', scheduleReading);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleReading).observe(document.querySelector('.reading-stage'));
   setupPortfolioIntro();
+  syncThemeColor();
   setupParticleMark();
   syncLayout();
   const coverControls = document.querySelector('.cover-controls');
@@ -801,12 +763,16 @@
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    revealFilteredProject(document.getElementById(link.hash.slice(1)));
+    const target = document.getElementById(link.hash.slice(1));
+    revealFilteredProject(target);
+    if (target?.id === 'approach-map-details' && (!target.open || target.hasAttribute('data-closing'))) {
+      target.querySelector('summary').click();
+    }
   });
   window.addEventListener('hashchange', () => {
     const target = document.getElementById(window.location.hash.slice(1));
     if (revealFilteredProject(target)) {
-      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' }));
     }
     scheduleReading();
   });
@@ -1089,7 +1055,7 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  const revealTargets = [...document.querySelectorAll('.about-intro, .hero')];
+  const revealTargets = [...document.querySelectorAll('.about-intro, .hero, .section-heading, .project-visual, .approach-heading')];
   let revealObserver = null;
   let revealsReady = false;
   const observeReveals = () => {
@@ -1102,7 +1068,7 @@
         entry.target.classList.add('revealed');
         observer.unobserve(entry.target);
       }
-    }, { threshold: .12 });
+    }, { rootMargin: '0px 0px 48px', threshold: .01 });
     revealObserver = observer;
     revealTargets.filter(element => !element.classList.contains('revealed')).forEach(element => observer.observe(element));
   };
@@ -1114,9 +1080,44 @@
     if (intro && !intro.hidden) window.addEventListener('portfolio:intro-complete', enableReveals, { once: true });
     else enableReveals();
   }
-  for (const details of document.querySelectorAll('details')) {
-    details.addEventListener('toggle', () => {
-      scheduleReading();
+  for (const body of document.querySelectorAll('details > .disclosure-body')) {
+    const details = body.parentElement;
+    const summary = details.querySelector(':scope > summary');
+    const inner = body.firstElementChild;
+    let animation = null;
+
+    details.addEventListener('toggle', scheduleReading);
+    summary.addEventListener('click', event => {
+      if (event.defaultPrevented || reduceMotion.matches || !body.animate) return;
+      event.preventDefault();
+
+      const opening = !details.open || details.hasAttribute('data-closing');
+      const fromHeight = details.open ? body.getBoundingClientRect().height : 0;
+      const fromOpacity = details.open ? getComputedStyle(body).opacity : 0;
+      if (opening) details.open = true;
+      else if (body.contains(document.activeElement)) summary.focus({ preventScroll: true });
+      details.toggleAttribute('data-closing', !opening);
+      body.inert = !opening;
+      body.setAttribute('data-animating', '');
+
+      const toHeight = opening ? inner.getBoundingClientRect().height : 0;
+      const next = move(body, [
+        { blockSize: `${fromHeight}px`, opacity: fromOpacity },
+        { blockSize: `${toHeight}px`, opacity: opening ? 1 : 0 },
+      ], opening ? 360 : 260, 0, 'both');
+      animation = next;
+
+      const settle = () => {
+        if (animation !== next) return;
+        animation = null;
+        details.open = opening;
+        details.removeAttribute('data-closing');
+        body.inert = false;
+        body.removeAttribute('data-animating');
+        next.cancel();
+        scheduleReading();
+      };
+      next.finished.then(settle, settle);
     });
   }
   reduceMotion.addEventListener('change', () => {

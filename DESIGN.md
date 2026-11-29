@@ -1,6 +1,6 @@
 ---
 name: Michael Don Alaiza — Portfolio
-description: A dark studio introduction and a light portfolio built around real software interfaces.
+description: A dark studio introduction and a day-to-night portfolio built around real software interfaces.
 colors:
   paper: "#f7f5ef"
   ground: "#ede9e2"
@@ -80,13 +80,13 @@ The monitor pairs Michael’s portrait with his name in bold Epilogue. The cover
 
 ## Layout
 
-The unlit room first shows a physical rocker switch and a skip control. Its monitor appears beside the switch on desktop and above it on phones. The light portfolio cover spans the full reading width and pairs Michael’s introduction and work link with a project image, title, and category. The profile and toolkit stay in a native inline disclosure at every width.
+The unlit room first shows a physical rocker switch and a skip control. Its monitor appears beside the switch on desktop and above it on phones. The portfolio cover spans the full reading width and pairs Michael’s introduction and work link with a project image, title, and category. The profile and toolkit stay in a native inline disclosure at every width.
 
 After the cover, the page continues through the everyday-software statement, Work, Approach, and Contact. Main navigation tracks the reading section. The sections and case studies use the same gutter, with project order following Little by Little, SheetShift, Coach JM Prime, Signal Desk, and Osmanthus.
 
-At a minimum viewport of **1100px wide and 760px tall**, the sticky context panel occupies 42% and the reading area 58%. The panel scrolls independently and follows the statement, current case study, development map, and contact section. Hiding or restoring the panel keeps the visitor at the same reading position and remembers the preference for the tab. Smaller viewports, visits without JavaScript, and a hidden panel place the main project images inline.
+At a minimum viewport of **1100px wide and 760px tall**, the sticky context panel occupies 42% and the reading area 58%. The panel follows the statement, current case study, approach, and contact section. Scrolling continues in the main page when the panel reaches its scroll boundary. Hiding or restoring the panel keeps the visitor at the same reading position and remembers the preference for the tab. Project images and disclosures stay inline at every width.
 
-The development map follows an offline draft in Little by Little through five decisions. On wide screens, the steps sit to the left of the selected diagram. When the side panel is open, it holds the steps while the reading area shows the diagram. On phones the two stack. Each diagram also has a text explanation.
+The development map follows an offline draft in Little by Little through five decisions. The steps sit beside the selected diagram when the available width allows and stack above it in narrower layouts. The map stays inside its inline disclosure, and the side panel links to it. Each diagram also has a text explanation.
 
 ## Shapes
 
@@ -97,6 +97,10 @@ Screenshot fields and reading surfaces use square corners. The studio has a rect
 **Studio switch.** The first unlinked visit in a tab opens the studio. The first switch press expands a narrow band of light into a live display over 2.7 seconds. Michael’s portrait, name, role, and introduction fade onto the glass. Reduced motion shows the identity immediately. The second press enters the portfolio. Skip intro and Escape enter directly, as do section links and later visits in the tab. The switch plays a short synthesized click. On HTTP visits, the room also uses a WebGL dust effect when motion is allowed. The monitor works directly from a local HTML file. The query string `?intro=1` replays the opening in a returning tab. Keyboard focus stays inside the intro until exit.
 
 **Cover project feature.** Previous and Next slide the incoming and outgoing project screenshots in the direction of travel. The caption follows the selection, and the image and title link to the same case study. Reduced motion switches the project immediately. Little by Little is the initial view and the fallback without script.
+
+**Theme switch.** The header rocker mirrors the studio switch. The portfolio starts in Light from 6 a.m. to 6 p.m. on the visitor’s device clock and uses Night outside those hours. A manual choice stays saved until the visitor selects Auto. The studio retains its own lighting.
+
+**Reading motion.** The main page and context panel use native scrolling. Headings and project images settle into place once as they come into view. Disclosures animate both ways while preserving their native keyboard behavior and open immediately with reduced motion.
 
 - Filter counts come from project status data. Selection updates the pressed state, announces the results, and synchronizes the panel index. A case-study link can reveal a filtered project.
 - Full-image links work directly and open the in-page image viewer when supported. Galleries support buttons, keyboard arrows, and horizontal swipes. Closing returns focus to the opener or an available equivalent. Tall captures scroll inside the viewer.
