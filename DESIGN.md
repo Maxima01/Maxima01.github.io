@@ -80,7 +80,7 @@ The monitor pairs Michael’s portrait with his name in bold Epilogue. The cover
 
 ## Layout
 
-The unlit room first shows a physical rocker switch and a skip control. Its monitor appears beside the switch on desktop and above it on phones. The portfolio cover spans the full reading width and pairs Michael’s introduction and work link with a project image, title, and category. The profile and toolkit stay in a native inline disclosure at every width.
+The unlit room first shows a physical rocker switch and a skip control. The monitor lights up above the rocker, with a side-by-side layout for short landscape viewports. The portfolio cover spans the full reading width and pairs Michael’s introduction and work link with a project image, title, and category. The profile and toolkit stay in a native inline disclosure at every width.
 
 After the cover, the page continues through the everyday-software statement, Work, Approach, and Contact. Main navigation tracks the reading section. The sections and case studies use the same gutter, with project order following Little by Little, SheetShift, Coach JM Prime, Signal Desk, and Osmanthus.
 
@@ -94,7 +94,7 @@ Screenshot fields and reading surfaces use square corners. The studio has a rect
 
 ## Components
 
-**Studio switch.** The first unlinked visit in a tab opens the studio. The first switch press expands a narrow band of light into a live display over 2.7 seconds. Michael’s portrait, name, role, and introduction fade onto the glass. Reduced motion shows the identity immediately. The second press enters the portfolio. Skip intro and Escape enter directly, as do section links and later visits in the tab. The switch plays a short synthesized click. On HTTP visits, the room also uses a WebGL dust effect when motion is allowed. The monitor works directly from a local HTML file. The query string `?intro=1` replays the opening in a returning tab. Keyboard focus stays inside the intro until exit.
+**Studio switch.** The first unlinked visit in a tab opens the studio. A narrow blue glow expands from the middle of the display. Michael’s portrait, name, role, and introduction fade in as the light settles. Reduced motion shows the identity without the animated reveal. The second press dims the screen as the room fades into the portfolio. Skip intro and Escape enter directly, as do section links and later visits in the tab. The switch plays a short synthesized click. On HTTP visits, Three.js lights softly drifting dust behind the screen when motion is allowed. The monitor’s glow also works directly from a local HTML file. The query string `?intro=1` replays the opening in a returning tab. Keyboard focus stays inside the intro until exit.
 
 **Cover project feature.** Previous and Next slide the incoming and outgoing project screenshots in the direction of travel. The caption follows the selection, and the image and title link to the same case study. Reduced motion switches the project immediately. Little by Little is the initial view and the fallback without script.
 

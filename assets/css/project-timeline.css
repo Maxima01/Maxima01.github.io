@@ -1,22 +1,22 @@
-.osmanthus-development {
+.project-timeline {
   margin-top: clamp(52px, 7vw, 104px);
   scroll-margin-top: 24px;
 }
 
-.osmanthus-development h4 {
+.project-timeline h4 {
   color: var(--project-ink);
   font-size: clamp(1.5rem, 2.8vw, 2.25rem);
   margin-bottom: 24px;
 }
 
-.osmanthus-milestones {
+.project-milestones {
   max-width: 61rem;
   padding: 0 0 0 22px;
   margin: 0;
   list-style: none;
 }
 
-.osmanthus-milestones li {
+.project-milestones li {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
@@ -24,7 +24,7 @@
   padding-bottom: 28px;
 }
 
-.osmanthus-milestones li::before {
+.project-milestones li::before {
   content: "";
   position: absolute;
   left: -21px;
@@ -35,7 +35,7 @@
   background: var(--project-ink);
 }
 
-.osmanthus-milestones li:not(:last-child)::after {
+.project-milestones li:not(:last-child)::after {
   content: "";
   position: absolute;
   left: -18px;
@@ -45,17 +45,17 @@
   background: color-mix(in srgb, var(--project-ink) 30%, transparent);
 }
 
-.osmanthus-milestones li:last-child {
+.project-milestones li:last-child {
   padding-bottom: 0;
 }
 
-.osmanthus-milestones time {
+.project-milestones time {
   color: var(--project-ink);
   font-size: .875rem;
   font-variant-numeric: tabular-nums;
 }
 
-.osmanthus-milestones h5 {
+.project-milestones h5 {
   margin: 0 0 6px;
   color: var(--project-ink);
   font-size: 1.0625rem;
@@ -63,7 +63,7 @@
   text-wrap: balance;
 }
 
-.osmanthus-milestones p {
+.project-milestones p {
   max-width: 62ch;
   line-height: 1.6;
 }
@@ -76,7 +76,7 @@
 }
 
 @media (max-width: 620px) {
-  .osmanthus-milestones li {
+  .project-milestones li {
     grid-template-columns: minmax(0, 1fr);
   }
 }

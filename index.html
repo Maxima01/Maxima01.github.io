@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Michael Don Alaiza — software developer building practical tools and client websites. Explore Little by Little, SheetShift, Coach JM Prime, Signal Desk, Osmanthus, and my development approach.">
+  <meta name="description" content="Projects by Michael Don Alaiza, including Little by Little, SheetShift, Coach JM Prime, Signal Desk, Osmanthus, and the Illusion World survival game.">
   <meta name="theme-color" content="#831b29">
   <meta property="og:title" content="Michael Don Alaiza — Software Developer">
   <meta property="og:description" content="Practical software, from the system up. Explore my projects, the decisions behind them, and how I build with AI.">
@@ -14,12 +14,12 @@
   <link rel="preload" href="./assets/fonts/epilogue-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/fonts/epilogue-regular.ttf" as="font" type="font/ttf" crossorigin>
   <script src="./assets/js/theme.js?v=20261128"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261128-4">
-  <link rel="stylesheet" href="./assets/css/reading.css?v=20261128-4">
+  <link rel="stylesheet" href="./styles.css?v=20261211-intro">
+  <link rel="stylesheet" href="./assets/css/reading.css?v=20261211">
   <link rel="stylesheet" href="./assets/css/approach.css?v=20261128-2">
-  <link rel="stylesheet" href="./assets/css/osmanthus.css?v=20261128">
-  <link rel="stylesheet" href="./assets/css/theme.css?v=20261128">
-  <script src="./script.js?v=20261128-4" defer></script>
+  <link rel="stylesheet" href="./assets/css/project-timeline.css?v=20261211">
+  <link rel="stylesheet" href="./assets/css/theme.css?v=20261211">
+  <script src="./script.js?v=20261211-intro" defer></script>
 </head>
 <body>
   <section class="portfolio-intro" id="portfolio-intro" role="dialog" aria-modal="true" aria-label="Michael Don Alaiza’s portfolio introduction" aria-describedby="entry-instructions" hidden>
@@ -37,10 +37,6 @@
             <p class="entry-role" id="entry-role-text">Software developer and IT graduate.</p>
             <p class="entry-focus" id="entry-focus-text">I start with the problem, learn the system, and shape the experience.</p>
           </div>
-        </div>
-        <div class="monitor-stand" aria-hidden="true">
-          <span class="monitor-stand__stem"></span>
-          <span class="monitor-stand__foot"></span>
         </div>
       </div>
       <div class="entry-controls">
@@ -182,6 +178,7 @@
         <a href="#project-coach" data-preview="project-coach">Coach JM Prime</a>
         <a href="#project-signal" data-preview="project-signal">Signal Desk</a>
         <a href="#project-osmanthus" data-preview="project-osmanthus">Osmanthus</a>
+        <a href="#project-illusion-world" data-preview="project-illusion-world">Illusion World</a>
       </nav>
       </div>
       <div class="stage-view approach-panel" data-panel="approach" hidden>
@@ -216,13 +213,14 @@
     <section class="work-section" id="work" aria-labelledby="work-title">
       <div class="section-heading wrap">
         <h2 id="work-title">Selected work</h2>
-        <p>Client websites and software projects at different stages of development.</p>
+        <p>Client websites, software tools, and a passion project in game development.</p>
       </div>
       <div class="work-toolbar wrap">
         <div class="filters" role="group" aria-label="Filter projects" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">All projects <span>5</span></button>
+          <button type="button" data-filter="all" aria-pressed="true">All projects <span>6</span></button>
           <button type="button" data-filter="preview" aria-pressed="false">Hosted pages <span>3</span></button>
-          <button type="button" data-filter="progress" aria-pressed="false">In development <span>4</span></button>
+          <button type="button" data-filter="progress" aria-pressed="false">In development <span>5</span></button>
+          <button type="button" data-filter="passion" aria-pressed="false">Passion <span>1</span></button>
         </div>
         <p id="filter-status" class="filter-status" aria-live="polite" aria-atomic="true"></p>
       </div>
@@ -388,9 +386,9 @@
               <div class="project-links"><a class="text-link" href="#osmanthus-development">View development timeline <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a><a class="text-link" href="https://github.com/Maxima01/osmanthus" target="_blank" rel="noopener noreferrer">View public source <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
             </div>
           </div>
-          <section class="osmanthus-development" id="osmanthus-development" aria-labelledby="osmanthus-development-title">
+          <section class="project-timeline" id="osmanthus-development" aria-labelledby="osmanthus-development-title">
             <h4 id="osmanthus-development-title">Development timeline</h4>
-            <ol class="osmanthus-milestones" role="list">
+            <ol class="project-milestones" role="list">
               <li>
                 <time datetime="2026-11-13">13 November 2026</time>
                 <div><h5>Replay and inspection foundation</h5><p>The first desktop and CLI build replayed saved recordings, kept process lineage intact when IDs were reused, and saved file inspection reports and recordings in SQLite.</p></div>
@@ -416,6 +414,95 @@
             <figure><a href="./assets/images/osmanthus-installation.png" aria-label="View full image: Osmanthus installation evidence"><img src="./assets/images/osmanthus-installation.png" width="1180" height="820" alt="Osmanthus Installation view showing recorded file actions, journal links, and file identities for a synthetic installer session" loading="lazy" decoding="async"><span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a><figcaption>The synthetic Installation view groups a file’s recorded actions and paths under the same identity.</figcaption></figure>
             <figure><a href="./assets/images/osmanthus-event-details.png" aria-label="View full image: Osmanthus event details"><img src="./assets/images/osmanthus-event-details.png" width="1180" height="820" alt="Osmanthus event detail showing a file creation, a Windows boot identifier, and source journal sequence numbers" loading="lazy" decoding="async"><span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a><figcaption>A confirmed file creation in the capture fixture links back to the source records for the request and its completion.</figcaption></figure>
           </div></div></div></details>
+        </div>
+      </article>
+      <article class="project project-illusion-world" id="project-illusion-world" data-status="progress" data-category="passion" aria-labelledby="illusion-world-title">
+        <div class="project-inner wrap">
+          <div class="project-top">
+            <h3 id="illusion-world-title">Illusion World</h3>
+            <p class="project-status">Passion · Browser game <span>Local alpha</span></p>
+          </div>
+          <div class="project-layout">
+            <figure class="project-visual">
+              <a href="./assets/images/illusion-world-combat.webp" class="image-link" aria-label="View full image: Illusion World arena combat">
+                <img src="./assets/images/illusion-world-combat.webp" width="1440" height="900" alt="A Combat Mage fighting enemies in the circular Illusion Realm arena, with a red slash around the player" loading="lazy" decoding="async">
+                <span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>
+              </a>
+              <figcaption>Killing Star in close-range combat during a level-100 playtest.</figcaption>
+            </figure>
+            <div class="project-copy">
+              <p class="project-intro">From recruit to mage.</p>
+              <p>A single-player 2.5D survival game set in Illusion World. Guide an Accord recruit through waves of enemies and shape your build as the campaign unfolds.</p>
+              <ul class="highlights">
+                <li>One dedicated adaptive decision-making engine shapes how enemy groups respond, alongside individual enemy AI.</li>
+                <li>Choose the Pure Mage’s elemental spellcraft or the Combat Mage’s weapon techniques.</li>
+                <li>Play six chapters in Classic or Regular difficulty, then continue into endless mode.</li>
+              </ul>
+              <ul class="tech-stack" aria-label="Illusion World technology stack"><li>TypeScript</li><li>Three.js</li><li>Vite</li></ul>
+              <div class="project-links"><a class="text-link" href="#illusion-world-development">View development timeline <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></div>
+            </div>
+          </div>
+          <details class="project-details">
+            <summary>Explore gameplay screenshots <span aria-hidden="true">+</span></summary>
+            <div class="disclosure-body"><div class="disclosure-body-inner">
+              <div class="details-content screenshot-gallery">
+                <figure>
+                  <a href="./assets/images/illusion-world-boss.webp" aria-label="View full image: Illusion World boss encounter">
+                    <img src="./assets/images/illusion-world-boss.webp" width="1440" height="900" alt="The player faces a boss beside an orange attack marker on an ice-blue court" loading="lazy" decoding="async">
+                    <span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>
+                  </a>
+                  <figcaption>A regional boss marks where its next attack will land.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/images/illusion-world-cultivation.webp" aria-label="View full image: Illusion World cultivation choice">
+                    <img src="./assets/images/illusion-world-cultivation.webp" width="1280" height="800" alt="A level-up screen offering a martial form, a spell upgrade, and a passive ability" loading="lazy" decoding="async">
+                    <span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>
+                  </a>
+                  <figcaption>Cultivation offers a choice of techniques and passives when you level up.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/images/illusion-world-qi-mana.webp" aria-label="View full image: Illusion World Unity of Qi and Mana gameplay">
+                    <img src="./assets/images/illusion-world-qi-mana.webp" width="1440" height="900" alt="A Combat Mage attacking at close range with a teal effect and a Mana gauge visible in the HUD" loading="lazy" decoding="async">
+                    <span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>
+                  </a>
+                  <figcaption>The Unity of Qi and Mana aspect adds Mana to close-range Combat Mage play.</figcaption>
+                </figure>
+              </div>
+            </div></div>
+          </details>
+          <section class="project-timeline" id="illusion-world-development" aria-labelledby="illusion-world-development-title">
+            <h4 id="illusion-world-development-title">Development build timeline</h4>
+            <ol class="project-milestones" role="list">
+              <li>
+                <time datetime="2026-11-30">30 November 2026</time>
+                <div><h5>First playable campaign</h5><p>The first browser build offered 600 waves across six regions, followed by endless play. Recruits could specialize as Pure Mages or Combat Mages.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-01">1 December 2026</time>
+                <div><h5>Combat Mage and Armory</h5><p>Weapon-specific martial techniques and a Chronicle Armory gave Combat Mages distinct ways to fight.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-04">4 December 2026</time>
+                <div><h5>More adaptive encounters</h5><p>Individual enemy tactics expanded, and groups began adapting during a run.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-05">5 December 2026</time>
+                <div><h5>Elemental mastery and Regular difficulty</h5><p>The Pure Mage gained seven elemental schools and dedicated casting gear. Combat effects got new animation, and Regular mode added steadily paced waves alongside Classic.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-06">6 December 2026</time>
+                <div><h5>Explorable courts and enemy support</h5><p>The full arena became playable out to its visible rim. Enemy types gained new attacks and ways to support one another.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-09">9 December 2026</time>
+                <div><h5>Flight for the Pure Mage</h5><p>Pure Mages gained temporary flight over enemies and terrain, with faster and stronger casting while airborne.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-11">11 December 2026</time>
+                <div><h5>Combat aspects and enemy animation</h5><p>The local alpha added two level-100 Combat Mage aspects and stamina-based dashing, plus four animated enemy variants.</p></div>
+              </li>
+            </ol>
+          </section>
         </div>
       </article>
     </section>

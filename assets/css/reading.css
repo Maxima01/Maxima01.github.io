@@ -142,6 +142,11 @@ body,
   --project-ink: #3b3039;
 }
 
+.project-illusion-world {
+  --project-ground: #e1e8dc;
+  --project-ink: #263c32;
+}
+
 .project-sheetshift,
 .project-signal {
   background: var(--project-ground);
@@ -888,6 +893,10 @@ summary:focus-visible,
   .project-status {
     margin-top: 10px;
     text-align: left;
+  }
+
+  .project-illusion-world .project-status {
+    max-width: none;
   }
 
   .project-intro {

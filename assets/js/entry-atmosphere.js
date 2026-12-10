@@ -2,11 +2,12 @@ import * as THREE from '../vendor/three/three.module.min.js';
 
 const intro = document.querySelector('#portfolio-intro');
 const canvas = document.querySelector('#entry-atmosphere');
+const monitor = intro?.querySelector('.entry-monitor');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let renderer;
 
 function initializeWhenAllowed() {
-  if (!intro || !canvas || renderer) return;
+  if (!intro || !canvas || !monitor || renderer) return;
   if (intro.hidden) {
     reduceMotion.removeEventListener('change', initializeWhenAllowed);
     return;
@@ -26,50 +27,60 @@ function initializeWhenAllowed() {
 
 function initialize() {
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-  camera.position.z = 5;
+  const camera = new THREE.Camera();
   const roomBeam = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--room-beam').trim());
   const uniforms = {
     uTime: { value: 0 },
     uLight: { value: 0 },
-    uAspect: { value: 1 },
+    uViewport: { value: new THREE.Vector2(1, 1) },
+    uMonitor: { value: new THREE.Vector4(0, 0, 1, 1) },
     uPixelRatio: { value: 1 },
     uRoomBeam: { value: roomBeam },
   };
 
+  // Both passes measure light from the same glass edges, in half-screen heights.
+  const lightField = `
+    uniform vec4 uMonitor;
+    float monitorLight(vec2 local) {
+      vec2 halfSize = vec2(uMonitor.z / uMonitor.w, 1.0);
+      vec2 edge = abs(local) - halfSize;
+      float spill = exp2(-2.25 * length(max(edge, 0.0)));
+      float height = max(edge.y, 0.0);
+      float shaftAxis = -0.16 * halfSize.x - 0.10 * local.y;
+      float shaftWidth = 0.31 * halfSize.x + 0.16 * height;
+      float across = (local.x - shaftAxis) / shaftWidth;
+      float shaft = exp2(-1.8 * across * across - 0.7 * height);
+      shaft *= smoothstep(-0.2, 0.25, edge.y) * mix(0.72, 1.0, step(0.0, local.y));
+      float outsideGlass = smoothstep(-0.006, 0.016, max(edge.x, edge.y));
+      return (0.75 * spill + 0.55 * shaft) * outsideGlass;
+    }
+  `;
   const beamMaterial = new THREE.ShaderMaterial({
     uniforms,
     transparent: true,
     depthWrite: false,
     vertexShader: `
-      varying vec2 vUv;
+      uniform vec2 uViewport;
+      uniform vec4 uMonitor;
+      varying vec2 vLocal;
       void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vLocal = (uv * uViewport - uMonitor.xy) / uMonitor.w;
+        gl_Position = vec4(position.xy, 0.0, 1.0);
       }
     `,
     fragmentShader: `
       uniform float uLight;
-      uniform float uAspect;
       uniform vec3 uRoomBeam;
-      varying vec2 vUv;
+      varying vec2 vLocal;
+      ${lightField}
       void main() {
-        vec2 point = vec2((vUv.x - 0.5) * 2.0 * uAspect, (vUv.y - 0.5) * 2.0);
-        vec2 origin = vec2(-0.12 * uAspect, 1.12);
-        vec2 axis = normalize(vec2(0.08 * uAspect, -1.0));
-        vec2 offset = point - origin;
-        float along = dot(offset, axis);
-        float across = abs(offset.x * axis.y - offset.y * axis.x);
-        float width = mix(0.035, 0.58, clamp(along / 2.0, 0.0, 1.0));
-        float edge = 1.0 - smoothstep(width * 0.4, width, across);
-        float falloff = smoothstep(0.02, 0.2, along) * (1.0 - smoothstep(1.75, 2.3, along));
-        float opacity = edge * falloff * uLight * 0.075;
-        gl_FragColor = vec4(uRoomBeam, opacity);
+        float opacity = monitorLight(vLocal) * (0.004 + 0.082 * uLight);
+        gl_FragColor = vec4(uRoomBeam * vec3(0.49, 0.78, 1.0), opacity);
       }
     `,
   });
   const beam = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), beamMaterial);
-  beam.position.z = -0.1;
+  beam.frustumCulled = false;
   beam.renderOrder = 1;
   scene.add(beam);
 
@@ -78,7 +89,7 @@ function initialize() {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
   };
-  const count = matchMedia('(max-width: 640px)').matches ? 150 : 300;
+  const count = 280;
   const positions = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
   const phases = new Float32Array(count);
@@ -86,10 +97,10 @@ function initialize() {
   for (let index = 0; index < count; index += 1) {
     positions[index * 3] = random() * 2 - 1;
     positions[index * 3 + 1] = random() * 2 - 1;
-    positions[index * 3 + 2] = random() * 0.1;
-    sizes[index] = 0.7 + random() * 2.1;
+    positions[index * 3 + 2] = random();
+    sizes[index] = 1.5 + Math.pow(random(), 2) * 3.9;
     phases[index] = random() * Math.PI * 2;
-    brightness[index] = 0.35 + random() * 0.65;
+    brightness[index] = 0.3 + random() * 0.7;
   }
   const particleGeometry = new THREE.BufferGeometry();
   particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -104,51 +115,44 @@ function initialize() {
     vertexShader: `
       uniform float uTime;
       uniform float uLight;
-      uniform float uAspect;
+      uniform vec2 uViewport;
       uniform float uPixelRatio;
       attribute float aSize;
       attribute float aPhase;
       attribute float aBrightness;
-      varying float vIllumination;
       varying float vBrightness;
+      ${lightField}
       void main() {
-        vec3 point = position;
-        point.x *= uAspect;
-        point.xy += vec2(sin(uTime * 0.18 + aPhase) * 0.008, cos(uTime * 0.14 + aPhase) * 0.012);
-        vec2 origin = vec2(-0.12 * uAspect, 1.12);
-        vec2 axis = normalize(vec2(0.08 * uAspect, -1.0));
-        vec2 offset = point.xy - origin;
-        float along = dot(offset, axis);
-        float across = abs(offset.x * axis.y - offset.y * axis.x);
-        float width = mix(0.035, 0.58, clamp(along / 2.0, 0.0, 1.0));
-        float edge = 1.0 - smoothstep(width * 0.4, width, across);
-        float falloff = smoothstep(0.02, 0.2, along) * (1.0 - smoothstep(1.75, 2.3, along));
-        vIllumination = edge * falloff;
-        vBrightness = aBrightness;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(point, 1.0);
-        gl_PointSize = aSize * uPixelRatio * (1.0 + uLight * vIllumination * 0.25);
+        float speed = mix(0.007, 0.023, position.z);
+        vec2 local;
+        local.x = position.x * (uMonitor.z / uMonitor.w + 1.9);
+        local.x += 0.055 * sin(uTime * 0.13 + aPhase) + 0.023 * cos(uTime * 0.22 * position.z + aPhase);
+        local.y = mod((position.y + 1.0) * 4.8 + uTime * speed, 9.6) - 4.8;
+        float illumination = monitorLight(local);
+        float wrapFade = 1.0 - smoothstep(4.2, 4.8, abs(local.y));
+        vBrightness = aBrightness * wrapFade * (0.022 + illumination * (0.045 + uLight * 0.94));
+        vec2 pixel = uMonitor.xy + local * uMonitor.w;
+        gl_Position = vec4(pixel / uViewport * 2.0 - 1.0, 0.0, 1.0);
+        gl_PointSize = aSize * uPixelRatio;
       }
     `,
     fragmentShader: `
-      uniform float uLight;
       uniform vec3 uRoomBeam;
-      varying float vIllumination;
       varying float vBrightness;
       void main() {
-        float distanceToCenter = length(gl_PointCoord - 0.5);
-        float mote = 1.0 - smoothstep(0.12, 0.5, distanceToCenter);
-        float ambient = 0.2 + vIllumination * uLight * 0.8;
-        float alpha = mote * ambient * vBrightness * 0.64;
-        gl_FragColor = vec4(uRoomBeam, alpha);
+        vec2 offset = gl_PointCoord * 2.0 - 1.0;
+        float r2 = dot(offset, offset);
+        float mote = exp2(-3.5 * r2) * (1.0 - smoothstep(0.46, 1.0, r2));
+        gl_FragColor = vec4(uRoomBeam, mote * vBrightness);
       }
     `,
   });
   const particles = new THREE.Points(particleGeometry, particleMaterial);
+  particles.frustumCulled = false;
   particles.renderOrder = 2;
   scene.add(particles);
 
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
   let visible = !intro.hidden;
   let frame = 0;
@@ -157,34 +161,35 @@ function initialize() {
   let light = 0;
   let disposed = false;
   let contextLost = false;
+  let geometryDirty = true;
   const frameInterval = 1000 / 30;
   const frameTolerance = 0.5;
 
   function draw(now) {
     frame = 0;
-    if (!reduceMotion.matches && previous && now - previous < frameInterval - frameTolerance) {
+    if (previous && now - previous < frameInterval - frameTolerance) {
       frame = requestAnimationFrame(draw);
       return;
     }
     const delta = previous ? Math.min(now - previous, 60) : 16;
     previous = now;
-    if (!reduceMotion.matches) elapsed += delta / 1000;
+    if (geometryDirty && !measureScene()) {
+      previous = 0;
+      return;
+    }
+    elapsed += delta / 1000;
     const targetLight = intro.classList.contains('is-lit') && !intro.classList.contains('is-darkening') ? 1 : 0;
-    light += (targetLight - light) * (1 - Math.exp(-delta / (reduceMotion.matches ? 110 : 460)));
+    light += (targetLight - light) * (1 - Math.exp(-delta / (targetLight ? 480 : 145)));
     if (Math.abs(targetLight - light) < 0.002) light = targetLight;
     uniforms.uTime.value = elapsed;
     uniforms.uLight.value = light;
     renderer.render(scene, camera);
-    if (!intro.hidden && visible && !document.hidden && (!reduceMotion.matches || light !== targetLight)) {
-      frame = requestAnimationFrame(draw);
-    } else {
-      previous = 0;
-    }
+    requestDraw();
   }
 
   function requestDraw() {
     if (disposed || contextLost) return;
-    if (intro.hidden || !visible || document.hidden) {
+    if (intro.hidden || !visible || document.hidden || reduceMotion.matches) {
       cancelAnimationFrame(frame);
       frame = 0;
       previous = 0;
@@ -194,18 +199,30 @@ function initialize() {
     frame = requestAnimationFrame(draw);
   }
 
-  function resize() {
-    const { width, height } = intro.getBoundingClientRect();
-    if (!width || !height || disposed || contextLost) return;
-    const aspect = width / height;
-    camera.left = -aspect;
-    camera.right = aspect;
-    camera.updateProjectionMatrix();
-    beam.scale.x = aspect;
-    uniforms.uAspect.value = aspect;
-    uniforms.uPixelRatio.value = renderer.getPixelRatio();
-    renderer.setSize(width, height, false);
+  function invalidateGeometry() {
+    geometryDirty = true;
     requestDraw();
+  }
+
+  function measureScene() {
+    const viewport = canvas.getBoundingClientRect();
+    const glass = monitor.getBoundingClientRect();
+    if (!viewport.width || !viewport.height || !glass.width || !glass.height) return false;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1800000 / (viewport.width * viewport.height)));
+    if (uniforms.uViewport.value.x !== viewport.width || uniforms.uViewport.value.y !== viewport.height || uniforms.uPixelRatio.value !== pixelRatio) {
+      renderer.setDrawingBufferSize(viewport.width, viewport.height, pixelRatio);
+      uniforms.uViewport.value.set(viewport.width, viewport.height);
+      uniforms.uPixelRatio.value = pixelRatio;
+    }
+    uniforms.uMonitor.value.set(
+      glass.left - viewport.left + glass.width / 2,
+      viewport.bottom - glass.bottom + glass.height / 2,
+      glass.width / 2,
+      glass.height / 2,
+    );
+    particleGeometry.setDrawRange(0, Math.min(count, Math.max(130, Math.round(glass.width * 0.5))));
+    geometryDirty = false;
+    return true;
   }
 
   const stateObserver = new MutationObserver(() => {
@@ -223,8 +240,12 @@ function initialize() {
     }
   });
   visibilityObserver.observe(intro);
-  const sizingObserver = new ResizeObserver(resize);
+  const sizingObserver = new ResizeObserver(invalidateGeometry);
   sizingObserver.observe(intro);
+  sizingObserver.observe(monitor);
+  const controls = intro.querySelector('.entry-controls');
+  if (controls) sizingObserver.observe(controls);
+  intro.addEventListener('scroll', invalidateGeometry, { passive: true });
   function onContextLost(event) {
     event.preventDefault();
     contextLost = true;
@@ -236,8 +257,8 @@ function initialize() {
   function onContextRestored() {
     if (disposed) return;
     contextLost = false;
-    canvas.hidden = false;
-    resize();
+    canvas.hidden = reduceMotion.matches;
+    invalidateGeometry();
   }
   canvas.addEventListener('webglcontextlost', onContextLost);
   canvas.addEventListener('webglcontextrestored', onContextRestored);
@@ -256,7 +277,11 @@ function initialize() {
     disposeAtmosphere();
   }
   function onPageShow(event) {
-    if (event.persisted && !intro.hidden) requestDraw();
+    if (event.persisted && !intro.hidden) invalidateGeometry();
+  }
+  function onMotionChange() {
+    canvas.hidden = reduceMotion.matches || contextLost;
+    invalidateGeometry();
   }
   function disposeAtmosphere() {
     if (disposed) return;
@@ -267,7 +292,8 @@ function initialize() {
     stateObserver.disconnect();
     visibilityObserver.disconnect();
     sizingObserver.disconnect();
-    reduceMotion.removeEventListener('change', requestDraw);
+    intro.removeEventListener('scroll', invalidateGeometry);
+    reduceMotion.removeEventListener('change', onMotionChange);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     window.removeEventListener('pagehide', onPageHide);
     window.removeEventListener('pageshow', onPageShow);
@@ -281,11 +307,11 @@ function initialize() {
     renderer.dispose();
     renderer = null;
   }
-  reduceMotion.addEventListener('change', requestDraw);
+  reduceMotion.addEventListener('change', onMotionChange);
   document.addEventListener('visibilitychange', onVisibilityChange);
   window.addEventListener('pagehide', onPageHide);
   window.addEventListener('pageshow', onPageShow);
-  resize();
+  requestDraw();
 }
 
 reduceMotion.addEventListener('change', initializeWhenAllowed);

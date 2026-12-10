@@ -193,7 +193,7 @@
 
   function startEntryAtmosphereImport() {
     if (!intro || intro.hidden || reduceMotion.matches || entryFinishing || entryAtmosphereImport) return;
-    entryAtmosphereImport = import(new URL('./assets/js/entry-atmosphere.js?v=20261116-6', document.baseURI).href).catch(() => {
+    entryAtmosphereImport = import(new URL('./assets/js/entry-atmosphere.js?v=20261211-intro', document.baseURI).href).catch(() => {
       const atmosphere = document.querySelector('#entry-atmosphere');
       if (atmosphere) atmosphere.hidden = true;
       return null;
@@ -335,10 +335,10 @@
         closeAudioContext();
         main.focus({ preventScroll: true });
         window.dispatchEvent(new Event('portfolio:intro-complete'));
-      }, reduceMotion.matches ? 180 : 600);
+      }, reduceMotion.matches ? 140 : 440);
     };
 
-    delayEntry(revealPortfolio, darkenFirst && !reduceMotion.matches ? 460 : 0);
+    delayEntry(revealPortfolio, darkenFirst && !reduceMotion.matches ? 85 : 0);
   }
 
   function setupPortfolioIntro() {
@@ -357,7 +357,7 @@
     setIntroBackgroundInert(true);
     document.body.classList.add('intro-open');
     loadEntryAtmosphere();
-    lightSwitch.focus();
+    lightSwitch.focus({ preventScroll: true });
     lightSwitch.addEventListener('click', () => {
       if (entryFinishing) return;
       if (intro.classList.contains('is-lit')) {
@@ -710,7 +710,7 @@
     filterGroup.hidden = false;
     for (const button of filterButtons) {
       const filter = button.dataset.filter;
-      const matches = project => filter === 'all' || project.dataset.status.split(' ').includes(filter);
+      const matches = project => filter === 'all' || project.dataset.category === filter || project.dataset.status.split(' ').includes(filter);
       button.querySelector('span').textContent = String(projects.filter(matches).length);
       button.addEventListener('click', () => {
         if (button.getAttribute('aria-pressed') === 'true') return;

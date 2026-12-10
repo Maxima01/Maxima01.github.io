@@ -127,6 +127,11 @@ html[data-theme="dark"] .project-osmanthus {
   --project-ink: #f0e8f1;
 }
 
+html[data-theme="dark"] .project-illusion-world {
+  --project-ground: #232b26;
+  --project-ink: #e8ede1;
+}
+
 html[data-theme="dark"] :is(.project, .project-sheetshift, .project-signal) {
   background: var(--project-ground);
   color: var(--project-ink);
