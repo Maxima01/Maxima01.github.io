@@ -80,3 +80,26 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.project-archive {
+  --project-ink: var(--ink);
+  padding-block: clamp(48px, 7vw, 100px);
+  color: var(--ink);
+}
+
+.project-archive h2 { margin-bottom: 32px; }
+.project-archive details { border-top: 1px solid currentColor; }
+.project-archive summary {
+  padding-block: 22px;
+  cursor: pointer;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 700;
+}
+.project-archive small {
+  display: inline-block;
+  margin-inline-start: 12px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.project-archive details[open] { padding-bottom: 28px; }
+.project-archive .text-link { margin-top: 20px; }

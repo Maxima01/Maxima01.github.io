@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./styles.css?v=20261211-intro">
   <link rel="stylesheet" href="./assets/css/reading.css?v=20261211">
   <link rel="stylesheet" href="./assets/css/approach.css?v=20261128-2">
-  <link rel="stylesheet" href="./assets/css/project-timeline.css?v=20261211">
+  <link rel="stylesheet" href="./assets/css/project-timeline.css?v=20261215">
   <link rel="stylesheet" href="./assets/css/theme.css?v=20261211">
   <script src="./script.js?v=20261211-intro" defer></script>
 </head>
@@ -217,7 +217,7 @@
       </div>
       <div class="work-toolbar wrap">
         <div class="filters" role="group" aria-label="Filter projects" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">All projects <span>6</span></button>
+          <button type="button" data-filter="all" aria-pressed="true">All featured <span>6</span></button>
           <button type="button" data-filter="preview" aria-pressed="false">Hosted pages <span>3</span></button>
           <button type="button" data-filter="progress" aria-pressed="false">In development <span>5</span></button>
           <button type="button" data-filter="passion" aria-pressed="false">Passion <span>1</span></button>
@@ -261,6 +261,27 @@
             </div>
             </div></div>
           </details>
+          <section class="project-timeline" id="writing-development" aria-labelledby="writing-development-title">
+            <h4 id="writing-development-title">Development timeline</h4>
+            <ol class="project-milestones">
+              <li>
+                <time datetime="2026-10-15">15 October 2026</time>
+                <div><h5>First public version</h5><p>Version 0.1 of the writing workspace landed on GitHub.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-10-27">27 October 2026</time>
+                <div><h5>Automatic desktop backups</h5><p>The desktop app began backing up manuscripts automatically. I also revised how writers move between chapters.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-11-09">9 November 2026</time>
+                <div><h5>Automated checks</h5><p>A GitHub Actions workflow began running validation and tests.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-11-28">28 November 2026</time>
+                <div><h5>Local interface update</h5><p>I cleaned up the workspace layout and fixed bugs in the local build.</p></div>
+              </li>
+            </ol>
+          </section>
         </div>
       </article>
       <article class="project project-sheetshift" id="project-sheetshift" data-status="progress" aria-labelledby="sheetshift-title">
@@ -299,6 +320,23 @@
             </div>
             </div></div>
           </details>
+          <section class="project-timeline" id="sheetshift-development" aria-labelledby="sheetshift-development-title">
+            <h4 id="sheetshift-development-title">Development timeline</h4>
+            <ol class="project-milestones">
+              <li>
+                <time datetime="2026-10-15">15 October 2026</time>
+                <div><h5>First Excel converter</h5><p>The first GitHub build converted several file formats into Excel workbooks.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-10-18">18 October 2026</time>
+                <div><h5>Command-line prototype</h5><p>An experimental command-line interface opened a way to convert files from a terminal.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-10-22">22 October 2026</time>
+                <div><h5>Local conversion and CLI</h5><p>I merged the contributor’s command-line and local conversion changes into the main project.</p></div>
+              </li>
+            </ol>
+          </section>
         </div>
       </article>
 
@@ -328,6 +366,19 @@
             </div>
           </div>
           <details class="project-details"><summary>Inside the build <span aria-hidden="true">+</span></summary><div class="disclosure-body"><div class="disclosure-body-inner"><div class="details-content two-column"><div><h4>Static rendering</h4><p>The Node.js build renders the story, FAQs, and contact links into the published HTML.</p></div><div><h4>Gallery fallback</h4><p>Gallery photos open in the page’s image viewer with JavaScript. The same photos retain direct full-image links when scripts are unavailable.</p></div></div></div></div></details>
+          <section class="project-timeline" id="coach-development" aria-labelledby="coach-development-title">
+            <h4 id="coach-development-title">Development timeline</h4>
+            <ol class="project-milestones">
+              <li>
+                <time datetime="2026-10-22">22 October 2026</time>
+                <div><h5>Search and sharing</h5><p>I added social preview metadata, enabled homepage indexing and added Google Search Console verification.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-11-08">8 November 2026</time>
+                <div><h5>Live site capture</h5><p>I captured the published site for this case study, including the coach’s progress photos.</p></div>
+              </li>
+            </ol>
+          </section>
         </div>
       </article>
 
@@ -361,6 +412,19 @@
             <figure><a href="./assets/images/signal-desk-rumor.png" aria-label="View full image: Signal Desk rumor mill concept screenshot"><img src="./assets/images/signal-desk-rumor.png" width="1440" height="900" alt="Signal Desk demo rumor mill separating market reporting and analysis" loading="lazy" decoding="async"><span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a><figcaption>The rumor view uses synthetic stories to show how it labels reporting and discussion.</figcaption></figure>
             <figure><a href="./assets/images/signal-desk-watchlist.png" aria-label="View full image: Signal Desk watchlist concept screenshot"><img src="./assets/images/signal-desk-watchlist.png" width="1440" height="900" alt="Signal Desk demo watchlist with three selected assets" loading="lazy" decoding="async"><span class="image-affordance">View full image <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a><figcaption>The demo watchlist keeps selected assets in view for the current session.</figcaption></figure>
           </div></div></div></details>
+          <section class="project-timeline" id="signal-development" aria-labelledby="signal-development-title">
+            <h4 id="signal-development-title">Development timeline</h4>
+            <ol class="project-milestones">
+              <li>
+                <time datetime="2026-10-31">31 October 2026</time>
+                <div><h5>Supabase migration</h5><p>I moved authentication and data storage to Supabase.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-11-02">2 November 2026</time>
+                <div><h5>Market data checks</h5><p>Local tests covered delayed quotes and feed outages. I also checked the deployed policy pages on desktop and mobile.</p></div>
+              </li>
+            </ol>
+          </section>
         </div>
       </article>
       <article class="project project-osmanthus" id="project-osmanthus" data-status="progress" aria-labelledby="osmanthus-title">
@@ -420,7 +484,7 @@
         <div class="project-inner wrap">
           <div class="project-top">
             <h3 id="illusion-world-title">Illusion World</h3>
-            <p class="project-status">Passion · Browser game <span>Local alpha</span></p>
+            <p class="project-status">Passion · Browser &amp; desktop game <span>Local alpha</span></p>
           </div>
           <div class="project-layout">
             <figure class="project-visual">
@@ -501,10 +565,68 @@
                 <time datetime="2026-12-11">11 December 2026</time>
                 <div><h5>Combat aspects and enemy animation</h5><p>The local alpha added two level-100 Combat Mage aspects and stamina-based dashing, plus four animated enemy variants.</p></div>
               </li>
+              <li>
+                <time datetime="2026-12-13">13 December 2026</time>
+                <div><h5>Pure Mage progression</h5><p>I added checks for every Pure Mage chest roll and fixed how campaign saves preserve recruit input and Yggdrasil choices.</p></div>
+              </li>
+              <li>
+                <time datetime="2026-12-15">15 December 2026</time>
+                <div><h5>Godot desktop test build</h5><p>The local desktop build runs a C# simulation at 60 ticks per second. I kept the browser game as a reference for comparing gameplay.</p></div>
+              </li>
             </ol>
           </section>
         </div>
       </article>
+    </section>
+
+    <section class="project-archive wrap" aria-labelledby="archive-title">
+      <h2 id="archive-title">More projects</h2>
+      <details>
+        <summary>ASCII Flowers <small>GitHub</small></summary>
+        <ol class="project-milestones" aria-label="Development timeline">
+              <li>
+                <time datetime="2026-11-24">24 November 2026</time>
+                <div><h5>First GitHub commit</h5><p>An animation draws flowers using text characters.</p></div>
+              </li>
+        </ol>
+        <a class="text-link" href="https://github.com/Maxima01/flowers-ascii">View ASCII Flowers on GitHub</a>
+      </details>
+      <details>
+        <summary>Project Osiris <small>Local</small></summary>
+        <ol class="project-milestones" aria-label="Development timeline">
+              <li>
+                <time datetime="2026-10-28">28 October 2026</time>
+                <div><h5>Local prototype notes</h5><p>A Python API and command-line tool form the first version of a learning assistant that breaks study material into manageable steps.</p></div>
+              </li>
+        </ol>
+      </details>
+      <details>
+        <summary>Diary of Infinite Regression <small>Local</small></summary>
+        <ol class="project-milestones" aria-label="Development timeline">
+              <li>
+                <time datetime="2026-10-28">28 October 2026</time>
+                <div><h5>Local build notes</h5><p>The Roblox Studio project spans five chapters and 100 waves. Players choose one of eight fighting styles and unlock cultivation after wave 60.</p></div>
+              </li>
+        </ol>
+      </details>
+      <details>
+        <summary>CC15 Password Manager <small>GitHub</small></summary>
+        <ol class="project-milestones" aria-label="Development timeline">
+              <li>
+                <time datetime="2022-05-16">16 May 2022</time>
+                <div><h5>Desktop interface</h5><p>The first Python interface included controls to add, update and delete entries.</p></div>
+              </li>
+              <li>
+                <time datetime="2022-05-18">18 May 2022</time>
+                <div><h5>Search and table view</h5><p>Work began on finding and browsing saved entries.</p></div>
+              </li>
+              <li>
+                <time datetime="2022-05-25">25 May 2022</time>
+                <div><h5>Final GitHub update</h5><p>The last commit wrapped up the project’s core functions.</p></div>
+              </li>
+        </ol>
+        <a class="text-link" href="https://github.com/Maxima01/CC15_Password_Manager">View CC15 Password Manager on GitHub</a>
+      </details>
     </section>
 
     <section class="approach-section" id="approach" aria-labelledby="approach-title">
