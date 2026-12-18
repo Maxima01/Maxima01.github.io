@@ -34,8 +34,16 @@ const server = createServer(async (req, res) => {
       return res.end();
     }
     if (!pathname.startsWith(base)) throw new Error('Not found');
-    const relativePath = pathname.slice(base.length) || 'index.html';
-    if (!allowed.has(relativePath) && !relativePath.startsWith('assets/')) throw new Error('Not found');
+    let relativePath = pathname.slice(base.length) || 'index.html';
+    if (relativePath === 'drafts' || relativePath === 'drafts/') {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(308, { Location: pathname + '/' });
+        return res.end();
+      }
+      relativePath = 'drafts/index.html';
+    }
+    const draft = /^drafts\/(?:[a-z-]+\.(?:html|css|js|svg)|(?:fonts|prints|stills|previews)\/[a-z-]+\.(?:webp|woff2|txt))$/i.test(relativePath);
+    if (!allowed.has(relativePath) && !relativePath.startsWith('assets/') && !draft) throw new Error('Not found');
     const file = await realpath(resolve(root, relativePath));
     const realRoot = await realpath(root);
     if (!file.startsWith(realRoot + sep)) throw new Error('Not found');
@@ -61,5 +69,9 @@ server.on('error', (error) => {
   console.error(error.code === 'EADDRINUSE' ? `Port ${port} is already in use. Try --port 4174.` : error.message);
   process.exitCode = 1;
 });
-server.listen(port, '127.0.0.1', () => console.log(`Portfolio: http://127.0.0.1:${port}${base}`));
+server.listen(port, '127.0.0.1', () => {
+  const origin = `http://127.0.0.1:${port}${base}`;
+  console.log(`Portfolio: ${origin}`);
+  if (root === projectRoot) console.log(`Design drafts: ${origin}drafts/`);
+});
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close(() => process.exit(0)));

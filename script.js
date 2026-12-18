@@ -54,10 +54,11 @@
   const panelCopy = {
     everyday: ['What I build for', 'Software for the everyday'],
     work: ['Inside the work', 'Selected work'],
+    'more-projects': ['Browse the work', 'More projects'],
     approach: ['The development map', 'From the system up'],
     contact: ['Start a conversation', 'Let’s build what’s next'],
   };
-  const readingTargets = [...document.querySelectorAll('#about, #everyday, #work, .project[data-status], #approach, #contact')];
+  const readingTargets = [...document.querySelectorAll('#about, #everyday, #work, .project[data-status], #more-projects, #approach, #contact')];
   const navLinks = [...document.querySelectorAll('.site-header nav a')];
   let currentProject = null;
   let requestedProject = null;
@@ -562,7 +563,7 @@
     if (panel === 'work' && root.classList.contains('panel-open')) {
       showProject(active.matches('.project') ? active : projects.find(project => !project.hidden && !project.inert));
     }
-    const navSection = panel === 'everyday' ? 'about' : panel;
+    const navSection = panel === 'everyday' ? 'about' : panel === 'more-projects' ? 'work' : panel;
     if (navSection === currentNavSection) return;
     currentNavSection = navSection;
     for (const link of navLinks) {
@@ -592,7 +593,13 @@
   }
 
   function setPanelHidden(hidden) {
-    const anchor = readingTarget;
+    // Long timelines rewrap when the panel changes width. Keep the visible
+    // milestone in place even when the project heading is several screens away.
+    const anchor = [...readingTarget.querySelectorAll('.project-timeline > h4, .project-archive summary, .project-milestones > li')]
+      .find(element => {
+        const rect = element.getBoundingClientRect();
+        return rect.bottom > 1 && rect.top < window.innerHeight * .28;
+      }) ?? readingTarget;
     const before = anchor.getBoundingClientRect().top;
     const previousLeft = document.querySelector('.reading-stage').getBoundingClientRect().left;
     layoutChanging = true;
@@ -622,6 +629,53 @@
   window.addEventListener('resize', scheduleReading, { passive: true });
   window.addEventListener('pageshow', scheduleReading);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleReading).observe(document.querySelector('.reading-stage'));
+
+  // Share the same date ranges between the Work directory and the archive panel.
+  const timelineIndex = document.querySelector('.timeline-index');
+  const timelineDirectory = document.querySelector('.timeline-directory');
+  const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+  for (const list of document.querySelectorAll('.project-milestones')) {
+    const timeline = list.closest('.project-timeline');
+    const title = list.closest('article, details').querySelector('h3').firstChild.textContent.trim();
+    const dates = [...list.querySelectorAll('time')].map(time => new Date(time.dateTime));
+    const link = document.createElement('a');
+    link.href = '#' + (timeline || list).id;
+    link.textContent = title;
+    const range = document.createElement('span');
+    const start = dates[0], end = dates[dates.length - 1];
+    range.textContent = dateFormat.formatRange?.(start, end) ??
+      [...new Set([dateFormat.format(start), dateFormat.format(end)])].join(' – ');
+    link.append(range);
+    timelineIndex.append(link);
+
+    // Skimming shows the first and latest entries. Without JS the entire list remains readable.
+    if (!timeline || list.children.length <= 2) continue;
+    const middle = [...list.children].slice(1, -1);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'timeline-toggle';
+    const setExpanded = expanded => {
+      for (const item of middle) item.hidden = !expanded;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer milestones' : `Show ${middle.length} more milestone${middle.length === 1 ? '' : 's'}`;
+      toggle.setAttribute('aria-label', toggle.textContent + ' for ' + title);
+    };
+    toggle.addEventListener('click', () => setExpanded(middle[0].hidden));
+    list.firstElementChild.append(toggle);
+    setExpanded(false);
+  }
+  timelineDirectory.append(timelineIndex.cloneNode(true));
+  timelineDirectory.hidden = false;
+
+  function revealTimeline(target) {
+    if (target?.matches('.project-timeline')) {
+      target.querySelector('.timeline-toggle[aria-expanded="false"]')?.click();
+    } else if (target?.matches('.project-archive .project-milestones')) {
+      target.closest('details').open = true;
+    }
+  }
+
+  revealTimeline(document.getElementById(location.hash.slice(1)));
   setupPortfolioIntro();
   syncThemeColor();
   setupParticleMark();
@@ -765,12 +819,14 @@
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(link.hash.slice(1));
     revealFilteredProject(target);
+    revealTimeline(target);
     if (target?.id === 'approach-map-details' && (!target.open || target.hasAttribute('data-closing'))) {
       target.querySelector('summary').click();
     }
   });
   window.addEventListener('hashchange', () => {
     const target = document.getElementById(window.location.hash.slice(1));
+    revealTimeline(target);
     if (revealFilteredProject(target)) {
       requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' }));
     }

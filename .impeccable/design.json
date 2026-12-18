@@ -162,11 +162,10 @@
         "index.html",
         "styles.css",
         "assets/css/reading.css",
-        "assets/css/osmanthus.css",
         "assets/css/approach.css",
+        "assets/css/project-timeline.css",
+        "assets/css/theme.css",
         "script.js",
-        "DESIGN.md",
-        "PRODUCT.md",
         "PROJECT_RESEARCH.md"
       ],
       "assetProvenance": [
